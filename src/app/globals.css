@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
+/*
+ * Nara design tokens: the official Nara website colour system (from the logo).
+ * Every colour in the UI reads from these variables. Change a colour here, not in components.
+ *
+ * Usage
+ *   navy     headings, primary text, navigation, brand authority
+ *   primary  CTA buttons, links, active states, key highlights (#3B82F6 = primary-500)
+ *   accent   soft highlights, secondary accents, gradients, selected backgrounds
+ *   surface  page backgrounds, cards, content sections
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colours */
+  --navy: #183b66;
+  --primary: #3b82f6;
+  --accent: #b9e6f8;
+  --base: #f8fafc;
+
+  /* Primary blue scale (500 is the brand blue) */
+  --primary-50: #eff6ff; /* Light Blue */
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-400: #60a5fa;
+  --primary-500: var(--primary);
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+
+  /* Supporting UI colours */
+  --white: #ffffff;
+  --surface: var(--base); /* cards and content sections */
+  --surface-2: #eff6ff; /* Light Blue: hovers, placeholders, selected rows */
+  --accent-soft: #eafbfd; /* Pale Cyan */
+  --body: #334155; /* body text */
+  --muted: #64748b; /* secondary text */
+  --line: #e2e8f0; /* borders */
+
+  /* States */
+  --success: #16a34a;
+  --success-50: #f0fdf4;
+  --warning: #f59e0b;
+  --warning-50: #fffbeb;
+  --danger: #dc2626;
+  --danger-50: #fef2f2;
+
+  /* Brand gradient and shadow tint */
+  --gradient-brand: linear-gradient(120deg, #183b66 0%, #3b82f6 65%, #b9e6f8 100%);
+  --shadow-tint: 24 59 102; /* navy as r g b, for rgb(var(--shadow-tint) / a) */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary: var(--primary);
+
+  --color-navy: var(--navy);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-success: var(--success);
+  --color-success-50: var(--success-50);
+  --color-warning: var(--warning);
+  --color-warning-50: var(--warning-50);
+  --color-danger: var(--danger);
+  --color-danger-50: var(--danger-50);
+
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes drawerIn { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-marquee, .animate-float { animation: none !important; }
+  [class*="animate-["] { animation: none !important; }
+}
+
+/* Faint grid used behind the final CTA */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-gradient-brand { background-image: var(--gradient-brand); }
+.text-gradient-brand {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
