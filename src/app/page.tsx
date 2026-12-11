@@ -1,9 +1,9 @@
 import { Nav } from "@/components/landing/Nav";
 import { Hero } from "@/components/landing/Hero";
-import { AudienceStrip } from "@/components/landing/AudienceStrip";
+import { IndustryShowcase } from "@/components/landing/IndustryShowcase";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { BeforeAfter } from "@/components/landing/BeforeAfter";
 import { Features } from "@/components/landing/Features";
-import { Steps } from "@/components/landing/Steps";
 import { StoryBand } from "@/components/landing/StoryBand";
 import { Platforms } from "@/components/landing/Platforms";
 import { Comparison } from "@/components/landing/Comparison";
@@ -18,10 +18,10 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <Hero />
-        <AudienceStrip />
+        <IndustryShowcase />
         <HowItWorks />
+        <BeforeAfter />
         <Features />
-        <Steps />
         <StoryBand />
         <Platforms />
         <Comparison />

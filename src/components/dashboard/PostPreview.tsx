@@ -6,7 +6,7 @@ export function initials(name: string) {
   return name
     .replace(/^@/, "")
     .split(/[\s._-]+/)
-    .filter(Boolean)
+    .filter((w) => /^[a-z0-9]/i.test(w))
     .slice(0, 2)
     .map((w) => w[0]!.toUpperCase())
     .join("");

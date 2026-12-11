@@ -18,7 +18,7 @@ export function StoryBand() {
             className="relative flex min-h-[420px] items-center justify-center overflow-hidden rounded-3xl px-4 py-12 sm:min-h-[560px]"
             style={{
               background:
-                "radial-gradient(70% 60% at 75% 80%, var(--accent) 0%, transparent 60%), linear-gradient(170deg, var(--navy) 0%, var(--navy) 35%, var(--primary) 120%)",
+                "radial-gradient(60% 70% at 80% 90%, var(--accent) 0%, transparent 60%), radial-gradient(50% 60% at 10% 10%, var(--primary-100) 0%, transparent 70%), var(--surface-2)",
             }}
           >
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-6">
