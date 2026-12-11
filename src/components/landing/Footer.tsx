@@ -5,6 +5,7 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
+      ["Examples", "#examples"],
       ["How it works", "#how-it-works"],
       ["Features", "#features"],
       ["Pricing", "#pricing"],
@@ -15,7 +16,7 @@ const COLUMNS = [
     title: "Account",
     links: [
       ["Log in", "/login"],
-      ["Get started", "/login"],
+      ["Create with Nara", "/login"],
     ],
   },
   {
@@ -40,7 +41,7 @@ export function Footer() {
           <div className="max-w-[360px]">
             <NaraLogo />
             <p className="mt-4 text-base leading-relaxed text-body">
-              Nara helps businesses explain what they offer, why it matters and why customers should care.
+              Nara helps businesses turn what they know into stories and visuals that make customers care. Where narratives flow.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:gap-16">

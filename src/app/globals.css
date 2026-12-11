@@ -73,18 +73,25 @@
   --color-danger: var(--danger);
   --color-danger-50: var(--danger-50);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-manrope);
   --font-mono: var(--font-jetbrains-mono);
 
   --animate-marquee: marquee 30s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee-slow: marquee 55s linear infinite;
+  --animate-flow: flow 22s ease-in-out infinite alternate;
+  --animate-flow-slow: flow 34s ease-in-out infinite alternate-reverse;
   --animate-marquee-reverse: marquee-reverse 55s linear infinite;
 }
 
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes flow {
+  from { transform: translateX(-40px) translateY(0); }
+  to { transform: translateX(40px) translateY(-18px); }
 }
 
 @keyframes marquee-reverse {
@@ -109,7 +116,7 @@ html {
 body {
   background: var(--white);
   color: var(--navy);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
 }
 
 /* Scroll reveal */
@@ -126,7 +133,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .animate-marquee, .animate-marquee-slow, .animate-marquee-reverse, .animate-float { animation: none !important; }
+  .animate-marquee, .animate-marquee-slow, .animate-marquee-reverse, .animate-float, .animate-flow, .animate-flow-slow { animation: none !important; }
   [class*="animate-["] { animation: none !important; }
 }
 

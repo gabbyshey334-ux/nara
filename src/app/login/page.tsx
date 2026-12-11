@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, NaraLogo } from "@/components/ui";
 import { GoogleButton } from "@/components/auth/GoogleButton";
-import { SamplePost } from "@/components/dashboard/DashboardPreview";
+import Image from "next/image";
+import { example } from "@/lib/landing/examples";
 
 export const metadata: Metadata = {
   title: "Sign in · Nara",
@@ -70,11 +71,14 @@ export default function LoginPage() {
             "radial-gradient(70% 60% at 90% 95%, var(--accent) 0%, transparent 60%), var(--gradient-brand)",
         }}
       >
-        <div className="w-[330px] animate-float">
-          <SamplePost id="c1" />
+        <div className="w-[330px] animate-float overflow-hidden rounded-3xl bg-white shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
+          <div className="relative aspect-[4/3]">
+            <Image src={example("jewellery").image} alt="" fill sizes="330px" className="object-cover" style={{ objectPosition: "50% 30%" }} />
+          </div>
+          <p className="p-5 text-[15px] leading-relaxed font-semibold text-navy">{example("jewellery").after[0]}</p>
         </div>
         <p className="absolute bottom-10 left-10 max-w-[380px] text-[22px] leading-snug font-medium text-white">
-          Tell customers what you offer, why it matters and why they should care.
+          Your business has a story. Let&apos;s make people care about it.
         </p>
       </section>
     </main>

@@ -3,32 +3,36 @@ import { Reveal } from "@/components/Reveal";
 
 const FAQS = [
   {
+    q: "How does Nara work?",
+    a: "You tell Nara about your business once: what you sell, who buys it, what makes you different and how you like to sound. Then you choose what you want to communicate and where, and Nara develops a story and matching visual from those details. You review, refine and decide what happens next.",
+  },
+  {
     q: "Is Nara just a caption generator?",
-    a: "No. Nara learns what you sell, who it's for and what problems it solves, then writes stories that explain why your product or service matters, with a hook, the story itself and a clear call to action.",
+    a: "No. Nara is a business storytelling platform. It helps you explain what you offer and why it matters, through product stories, service explainers, educational and trust-building posts, launches, campaigns and more.",
   },
   {
-    q: "Is this a subscription?",
-    a: "No. Packs are one-time payments for a set number of days. Nothing renews automatically. When a pack ends, you can buy another whenever you like.",
+    q: "What kinds of businesses is Nara for?",
+    a: "Product sellers and service providers alike: fashion, jewellery, food, beauty, real estate, salons, tailors, caterers, tutors and many more. If customers need to understand what you offer, Nara can help you explain it.",
   },
   {
-    q: "What happens to my content when my pack ends?",
-    a: "Your business profile and saved stories stay in your account. You just need an active pack to create new ones.",
+    q: "Can I edit what Nara creates?",
+    a: "Yes. Edit the text directly, or use quick notes like “make it more Nigerian”, “shorter” or “try another angle”. You can also paste content you already have into Content Rescue and improve it.",
   },
   {
-    q: "Will Nara use my exact logo?",
-    a: "Yes. Nara places your original logo file on the finished visual, keeping its shape and transparency. It never asks the AI to redraw your logo.",
+    q: "How do credits work?",
+    a: "Each pack comes with credits. A credit is used only when content is created successfully, never for a failed attempt, and publishing doesn't use credits. Your balance is always visible in your dashboard.",
+  },
+  {
+    q: "Is there a free trial?",
+    a: "Yes. Eligible new businesses get a 14-day trial with 6 credits, so you can see what Nara creates for your business before choosing a pack.",
+  },
+  {
+    q: "How do I pay? Is it a subscription?",
+    a: "Packs are one-time payments for a set number of days. Nothing renews automatically. Payments are handled securely by Paystack, and Nara never sees or stores your card details.",
   },
   {
     q: "Does Nara post without asking me?",
-    a: "Never. You always see the final post and where it's going, and nothing is published until you approve it. Where a platform doesn't allow direct posting, you can download it instead.",
-  },
-  {
-    q: "Do I lose a credit if generation fails?",
-    a: "No. Credits are only used when a story is successfully completed. Editing text doesn't cost an image credit.",
-  },
-  {
-    q: "How do I pay?",
-    a: "Payments are handled securely by Paystack. Nara never sees or stores your card details.",
+    a: "Never. Nothing is shared until you approve it. Accounts connect through each platform's official sign-in, and Nara never asks for your social media passwords. Where a platform doesn't allow posting from apps, you download or share instead.",
   },
 ];
 
@@ -39,7 +43,7 @@ export function FAQ() {
         <Reveal>
           <SectionHeading
             title="Got questions?"
-            subtitle="Helpful answers about how Nara works and how packs are priced."
+            subtitle="How Nara works, what it costs and what stays in your control."
           />
         </Reveal>
         <Reveal className="mx-auto mt-10 max-w-[820px]">
@@ -66,12 +70,6 @@ export function FAQ() {
               </details>
             ))}
           </div>
-          <p className="mt-8 text-center text-body">
-            Still have questions?{" "}
-            <a href="mailto:hello@nara.example" className="text-primary-600 hover:underline">
-              Contact us
-            </a>
-          </p>
         </Reveal>
       </Container>
     </section>

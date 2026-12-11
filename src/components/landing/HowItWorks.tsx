@@ -4,16 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { initials } from "@/components/dashboard/PostPreview";
 import { SocialIcon } from "@/components/icons/social";
-import { INDUSTRY_STORIES } from "@/lib/landing/industries";
+import { example } from "@/lib/landing/examples";
 import { Container, Eyebrow } from "@/components/ui";
 
-const STORY = INDUSTRY_STORIES.find((s) => s.id === "serum")!;
+const STORY = example("bread");
 
+/* Brief section 6: five simple steps. */
 const STEPS = [
-  { title: "Pick a product and a goal", body: "Choose what to talk about, what you want customers to do and where it goes.", ms: 2800 },
-  { title: "Nara writes the story", body: "A hook, why it matters, proof and a call to action, in your voice.", ms: 3600 },
-  { title: "Your visual, your logo", body: "A matching image using your product photo and your real logo.", ms: 2800 },
-  { title: "Approve, then post", body: "Nothing goes out until you've seen it and said yes.", ms: 3200 },
+  { title: "Tell Nara about your business", body: "A short chat. Nara keeps what you sell, who buys it and how you like to sound.", ms: 3000 },
+  { title: "Choose what you want to communicate", body: "Pick a product or service, what you want to say and where it's going.", ms: 2800 },
+  { title: "Nara develops your story", body: "An opening worth stopping for, a clear idea and a natural next step.", ms: 4200 },
+  { title: "Review and refine", body: "Edit anything, or tap a quick note like \u201cmake it more Nigerian\u201d.", ms: 3000 },
+  { title: "Create visuals and prepare to share", body: "A matching visual with your logo, ready to share or post.", ms: 3200 },
 ];
 
 const TICK = 50;
@@ -33,7 +35,11 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-/* ---------------- the app window on the right ---------------- */
+/* ---------------- the app window ---------------- */
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="font-mono text-[11px] tracking-wide text-muted uppercase">{children}</p>;
+}
 
 function Chip({ on, children }: { on: boolean; children: React.ReactNode }) {
   return (
@@ -43,32 +49,64 @@ function Chip({ on, children }: { on: boolean; children: React.ReactNode }) {
   );
 }
 
+function MemoryStage({ t }: { t: number }) {
+  const rows = [
+    ["Business", STORY.business],
+    ["Sells", "Agege bread, baked fresh before 6am"],
+    ["Customers", "Families and office workers nearby"],
+    ["What's different", "Soft for days, never dry the next morning"],
+    ["Voice", "Warm, playful, very Lagos"],
+  ];
+  return (
+    <div>
+      <div className="flex items-center justify-between">
+        <Label>Brand memory</Label>
+        <span className="font-mono text-[11px] text-success">{Math.min(rows.length, Math.floor(t / 450))} of {rows.length} saved</span>
+      </div>
+      <dl className="mt-4 space-y-2.5">
+        {rows.map(([k, v], i) => {
+          const on = t > i * 450 + 200;
+          return (
+            <div key={k} className={`grid grid-cols-[110px_1fr] items-center gap-3 rounded-xl px-3.5 py-3 transition-all duration-500 ${on ? "translate-y-0 bg-surface opacity-100" : "translate-y-2 opacity-0"}`}>
+              <dt className="text-[12px] text-muted">{k}</dt>
+              <dd className="text-[14px] font-medium text-navy">{v}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  );
+}
+
 function PickStage({ t }: { t: number }) {
   const product = t > 500;
-  const goal = t > 1300;
-  const platform = t > 2000;
+  const goal = t > 1200;
+  const platform = t > 1900;
   return (
     <div className="space-y-5">
       <div>
-        <p className="font-mono text-[11px] tracking-wide text-muted uppercase">Product</p>
+        <Label>Product</Label>
         <div className="mt-2 flex flex-wrap gap-2">
-          <Chip on={product}>Vitamin C serum</Chip>
-          <Chip on={false}>Night cream</Chip>
-          <Chip on={false}>Sunscreen</Chip>
+          <Chip on={product}>Agege bread</Chip>
+          <Chip on={false}>Sardine bread</Chip>
+          <Chip on={false}>Breakfast bundle</Chip>
         </div>
       </div>
       <div>
-        <p className="font-mono text-[11px] tracking-wide text-muted uppercase">Goal</p>
+        <Label>What do you want to say?</Label>
         <div className="mt-2 flex flex-wrap gap-2">
-          <Chip on={goal}>Drive orders</Chip>
+          <Chip on={goal}>Product story</Chip>
+          <Chip on={false}>Promotion</Chip>
           <Chip on={false}>Build trust</Chip>
-          <Chip on={false}>Launch a product</Chip>
         </div>
       </div>
       <div>
-        <p className="font-mono text-[11px] tracking-wide text-muted uppercase">Post to</p>
+        <Label>Where is it going?</Label>
         <div className="mt-2 flex flex-wrap gap-2">
           <Chip on={platform}>
+            <SocialIcon platform="whatsapp" size={14} variant="mono" /> WhatsApp
+          </Chip>
+          <Chip on={false}>
             <SocialIcon platform="instagram" size={14} variant="mono" /> Instagram
           </Chip>
           <Chip on={false}>
@@ -77,7 +115,7 @@ function PickStage({ t }: { t: number }) {
         </div>
       </div>
       <div className={`flex h-11 items-center justify-center rounded-xl text-[14px] font-medium transition-all duration-300 ${platform ? "bg-navy text-white" : "bg-surface-2 text-muted"}`}>
-        {platform ? "Creating your story…" : "Create story"}
+        {platform ? "Developing your story…" : "Create story"}
       </div>
     </div>
   );
@@ -95,12 +133,11 @@ function Typed({ text, chars }: { text: string; chars: number }) {
 }
 
 function WriteStage({ t }: { t: number }) {
-  const parts = [
-    { label: "Hook", text: STORY.story.hook, start: 0 },
-    { label: "Why it matters", text: STORY.story.why, start: 1300 },
-    { label: "Call to action", text: STORY.story.cta, start: 2500 },
-  ];
-  const speed = 18; // ms per character
+  const speed = 16; // ms per character
+  const parts = STORY.after.map((text, i) => ({
+    text,
+    start: 200 + STORY.after.slice(0, i).reduce((sum, prev) => sum + prev.length * speed + 250, 0),
+  }));
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-[13px] text-primary-600">
@@ -110,69 +147,70 @@ function WriteStage({ t }: { t: number }) {
         </span>
         Writing for {STORY.business}
       </div>
-      {parts.map((p) => {
+      {parts.map((p, i) => {
         const chars = Math.floor((t - p.start) / speed);
         return (
-          <div key={p.label} className={`transition-opacity duration-300 ${chars > 0 ? "opacity-100" : "opacity-30"}`}>
-            <p className="font-mono text-[11px] tracking-wide text-muted uppercase">{p.label}</p>
-            <p className={`mt-1 min-h-[1.5em] text-[15px] leading-relaxed ${p.label === "Hook" ? "font-semibold text-navy" : "text-body"}`}>
-              {chars > 0 ? <Typed text={p.text} chars={chars} /> : <span className="block h-3 w-3/4 rounded bg-surface-2" />}
-            </p>
-          </div>
+          <p key={p.text} className={`min-h-[1.5em] text-[15px] leading-relaxed ${i === 0 ? "font-semibold text-navy" : "text-body"}`}>
+            {chars > 0 ? <Typed text={p.text} chars={chars} /> : <span className="block h-3 w-3/4 rounded bg-surface-2" />}
+          </p>
         );
       })}
     </div>
   );
 }
 
-function VisualStage({ t, approved = false }: { t: number; approved?: boolean }) {
-  const sharp = t > 600 || approved;
-  const logo = t > 1400 || approved;
+function RefineStage({ t }: { t: number }) {
+  const picked = t > 900;
+  const done = t > 1900;
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[340px] overflow-hidden rounded-2xl bg-navy">
-      <Image
-        src={STORY.image}
-        alt=""
-        fill
-        sizes="340px"
-        className={`object-cover transition-all duration-1000 ${sharp ? "blur-0 scale-100" : "scale-110 blur-xl"}`}
-        style={{ objectPosition: STORY.focus }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
-      <span className={`absolute top-3.5 left-3.5 grid size-11 place-items-center rounded-xl bg-white text-[13px] font-semibold text-navy shadow-md transition-all duration-500 ${logo ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}>
-        {initials(STORY.business)}
-      </span>
-      <p className={`absolute inset-x-4 bottom-4 text-[26px] leading-[1.08] font-semibold tracking-[-0.6px] text-white transition-all duration-700 ${sharp ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
-        {STORY.headline}
+    <div className="space-y-4">
+      <div className="space-y-2.5 rounded-xl bg-surface p-4 text-[14px] leading-relaxed text-body">
+        <p className="font-semibold text-navy">{STORY.after[0]}</p>
+        <p>
+          That soft middle, the golden outside and the perfect combination with{" "}
+          <mark className={`rounded px-0.5 transition-colors duration-500 ${done ? "bg-accent text-navy" : "bg-transparent text-body"}`}>tea, akara or fried egg</mark>.
+        </p>
+      </div>
+      <div>
+        <p className="text-[13px] font-medium text-navy">Want it different?</p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {["Too generic", "Make it more Nigerian", "Shorter", "Try another angle"].map((c, i) => (
+            <span key={c} className={`rounded-full px-3 py-1.5 text-[12px] transition-all duration-300 ${picked && i === 1 ? "scale-105 bg-primary-500 text-white" : "bg-white text-body ring-1 ring-line"}`}>
+              {c}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className={`rounded-xl bg-success-50 px-3.5 py-2.5 text-[13px] text-success transition-opacity duration-500 ${done ? "opacity-100" : "opacity-0"}`}>
+        Updated. Nara kept your details and made the breakfast more local.
       </p>
     </div>
   );
 }
 
-function ApproveStage({ t }: { t: number }) {
-  const pressed = t > 1500;
+function ShareStage({ t }: { t: number }) {
+  const sharp = t > 500;
+  const logo = t > 1200;
+  const ready = t > 1900;
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
-        <span className="grid size-9 place-items-center rounded-full bg-navy text-[11px] font-semibold text-white">{initials(STORY.business)}</span>
-        <div className="min-w-0 flex-1">
-          <p className="text-[14px] font-semibold text-navy">@glowritual</p>
-          <p className="text-[12px] text-muted">Instagram · Square post</p>
-        </div>
-        <span className={`rounded-full px-2.5 py-1 font-mono text-[11px] transition-colors duration-300 ${pressed ? "bg-success-50 text-success" : "bg-primary-50 text-primary-700"}`}>
-          {pressed ? "Published" : "Ready for approval"}
+    <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] sm:items-center">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-navy">
+        <Image src={STORY.image} alt="" fill sizes="260px" className={`object-cover transition-all duration-1000 ${sharp ? "blur-0 scale-100" : "scale-110 blur-xl"}`} style={{ objectPosition: STORY.focus }} />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+        <span className={`absolute top-3 left-3 grid size-10 place-items-center rounded-xl bg-white text-[12px] font-bold text-[#7c3f12] shadow-md transition-all duration-500 ${logo ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}>
+          {initials(STORY.business)}
         </span>
-      </div>
-      <div className="grid grid-cols-[96px_1fr] gap-3">
-        <div className="relative aspect-square overflow-hidden rounded-xl">
-          <Image src={STORY.image} alt="" fill sizes="96px" className="object-cover" style={{ objectPosition: STORY.focus }} />
-        </div>
-        <p className="line-clamp-4 text-[13px] leading-relaxed text-body">
-          <span className="font-semibold text-navy">{STORY.story.hook}</span> {STORY.story.why}
+        <p className={`absolute inset-x-3 bottom-3 text-[20px] leading-[1.1] font-bold text-white transition-all duration-700 ${sharp ? "opacity-100" : "translate-y-2 opacity-0"}`}>
+          Some breakfasts just need good Agege bread.
         </p>
       </div>
-      <div className={`flex h-12 items-center justify-center gap-2 rounded-xl text-[15px] font-medium text-white transition-all duration-200 ${pressed ? "scale-[0.98] bg-success" : "bg-primary-500 shadow-[0_12px_28px_-12px_rgba(59,130,246,0.9)]"}`}>
-        {pressed ? "✓ Posted to @glowritual" : "Approve and publish"}
+      <div className={`space-y-2.5 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-30"}`}>
+        <p className="text-[14px] font-semibold text-navy">Ready to share</p>
+        <p className="text-[13px] leading-relaxed text-body">WhatsApp Status doesn&apos;t allow posting from apps, so Nara gets it ready for you to share.</p>
+        <span className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-[14px] font-medium text-white">
+          <SocialIcon platform="whatsapp" size={16} variant="mono" /> Share to WhatsApp
+        </span>
+        <span className="flex h-11 items-center justify-center rounded-xl text-[14px] font-medium text-navy ring-1 ring-line">Download</span>
       </div>
     </div>
   );
@@ -234,10 +272,10 @@ export function HowItWorks() {
               <Eyebrow>How it works</Eyebrow>
             </span>
             <h2 className="text-[32px] leading-[1.15] font-medium tracking-[-1px] text-balance sm:text-[48px]">
-              From what you sell to a story people care about
+              Your business knowledge. Nara&apos;s storytelling.
             </h2>
             <p className="max-w-[480px] text-base leading-relaxed text-white/70">
-              Nara already knows your business. Pick what to talk about and watch it come together in seconds.
+              You know your business. Nara knows how to tell its story. Here&apos;s how the two come together.
             </p>
           </div>
 
@@ -288,13 +326,14 @@ export function HowItWorks() {
                     {["#f87171", "#fbbf24", "#34d399"].map((c) => (
                       <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />
                     ))}
-                    <span className="ml-3 truncate text-[12px] text-muted">nara · Create story · {STORY.business}</span>
+                    <span className="ml-3 truncate text-[12px] text-muted">nara · {STORY.business}</span>
                   </div>
                   <div key={step} className="min-h-[400px] animate-[fadeIn_.35s_ease] p-5 sm:min-h-[420px] sm:p-6">
-                    {step === 0 && <PickStage t={shownT} />}
-                    {step === 1 && <WriteStage t={shownT} />}
-                    {step === 2 && <VisualStage t={shownT} />}
-                    {step === 3 && <ApproveStage t={shownT} />}
+                    {step === 0 && <MemoryStage t={shownT} />}
+                    {step === 1 && <PickStage t={shownT} />}
+                    {step === 2 && <WriteStage t={shownT} />}
+                    {step === 3 && <RefineStage t={shownT} />}
+                    {step === 4 && <ShareStage t={shownT} />}
                   </div>
                 </div>
               </div>

@@ -1,12 +1,14 @@
 import { Nav } from "@/components/landing/Nav";
 import { Hero } from "@/components/landing/Hero";
-import { IndustryShowcase } from "@/components/landing/IndustryShowcase";
+import { Problem } from "@/components/landing/Problem";
+import { Transformation } from "@/components/landing/Transformation";
 import { HowItWorks } from "@/components/landing/HowItWorks";
-import { BeforeAfter } from "@/components/landing/BeforeAfter";
-import { Features } from "@/components/landing/Features";
-import { StoryBand } from "@/components/landing/StoryBand";
-import { Platforms } from "@/components/landing/Platforms";
-import { Comparison } from "@/components/landing/Comparison";
+import { BrandMemory } from "@/components/landing/BrandMemory";
+import { ContentTypes } from "@/components/landing/ContentTypes";
+import { ContentRescue } from "@/components/landing/ContentRescue";
+import { Showcase } from "@/components/landing/Showcase";
+import { Businesses } from "@/components/landing/Businesses";
+import { WhyNara } from "@/components/landing/WhyNara";
 import { Pricing } from "@/components/landing/Pricing";
 import { FAQ } from "@/components/landing/FAQ";
 import { FinalCTA } from "@/components/landing/FinalCTA";
@@ -18,13 +20,15 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <Hero />
-        <IndustryShowcase />
+        <Problem />
+        <Transformation />
         <HowItWorks />
-        <BeforeAfter />
-        <Features />
-        <StoryBand />
-        <Platforms />
-        <Comparison />
+        <BrandMemory />
+        <ContentTypes />
+        <ContentRescue />
+        <Showcase />
+        <Businesses />
+        <WhyNara />
         <Pricing />
         <FAQ />
         <FinalCTA />

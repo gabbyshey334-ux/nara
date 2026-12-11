@@ -5,40 +5,33 @@ import { DURATIONS, formatDuration, formatNaira, type Pack, type Tier } from "@/
 import { ButtonLink, Check } from "@/components/ui";
 
 /*
- * Plan copy. The final Pro feature list is still a product-owner decision
- * (spec section 10); update these lists when it's confirmed.
+ * Plan copy. Basic lists what Basic includes; Pro lists only what's planned and
+ * marks it as rolling out (brief: no Pro claims until the features are built).
  */
-const TIER_COPY: Record<Tier, { name: string; blurb: string; features: string[] }> = {
+const TIER_COPY: Record<Tier, { name: string; blurb: string; features: string[]; soon?: string[] }> = {
   basic: {
     name: "Basic",
-    blurb: "For businesses getting started with clear, consistent storytelling.",
+    blurb: "Everything you need to tell your business's story clearly and consistently.",
     features: [
-      "Saved brand memory",
-      "Story copy with hook and call to action",
-      "Matching visuals with your logo",
-      "Edit text without redoing the image",
-      "Download ready-to-post content",
-      "Full content history",
+      "Brand memory",
+      "Stories across 10 content types",
+      "Content Rescue",
+      "Nara Showcase",
+      "Visuals with your logo",
+      "Edit, copy and save",
+      "Content history",
     ],
   },
   pro: {
     name: "Pro",
     blurb: "For businesses that post often and want to publish straight from Nara.",
-    features: [
-      "Everything in Basic",
-      "Connect your social accounts",
-      "Approve and publish from Nara",
-      "Scheduling where platforms allow",
-      "Advanced creative controls",
-      "Pro features as they launch",
-    ],
+    features: ["Everything in Basic"],
+    soon: ["Publish to connected accounts", "Scheduling where platforms allow"],
   },
 };
 
-function contentLine(pack: Pack) {
-  return pack.contentUnits === null
-    ? "Number of stories shown before you pay"
-    : `${pack.contentUnits} stories included`;
+function creditLine(pack: Pack) {
+  return pack.credits === null ? "Credit allowance confirmed at launch" : `${pack.credits} credits`;
 }
 
 export function PricingCards({ packs }: { packs: Pack[] }) {
@@ -104,12 +97,18 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
                   {pack && (
                     <li className="flex items-start gap-2 text-[15px] font-medium sm:col-span-2">
                       <Check className={pro ? "mt-0.5 text-white" : "mt-0.5 text-primary-500"} />
-                      {contentLine(pack)}
+                      {creditLine(pack)}
                     </li>
                   )}
                   {copy.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-[15px]">
                       <Check className={pro ? "mt-0.5 text-white" : "mt-0.5 text-primary-500"} />
+                      {f}
+                    </li>
+                  ))}
+                  {copy.soon?.map((f) => (
+                    <li key={f} className="flex flex-wrap items-center gap-2 text-[15px] sm:col-span-2">
+                      <span className="rounded-full bg-white/20 px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase">Rolling out</span>
                       {f}
                     </li>
                   ))}
@@ -126,17 +125,9 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
         })}
       </div>
 
-      <div className="mx-auto mt-5 flex max-w-[1220px] flex-col items-start justify-between gap-5 rounded-xl bg-surface-2 p-6 sm:flex-row sm:items-center sm:p-8">
-        <div>
-          <h3 className="text-lg font-medium">Managing several brands?</h3>
-          <p className="mt-1 max-w-[520px] text-base text-body">
-            Agencies and multi-brand businesses can talk to us about a setup that fits.
-          </p>
-        </div>
-        <ButtonLink href="mailto:hello@nara.example" className="shrink-0">
-          Contact us
-        </ButtonLink>
-      </div>
+      <p className="mx-auto mt-6 max-w-[680px] text-center text-sm leading-relaxed text-body">
+        A credit is used only when content is created successfully. Failed attempts and publishing never use credits.
+      </p>
     </div>
   );
 }

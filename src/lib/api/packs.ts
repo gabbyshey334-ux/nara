@@ -17,10 +17,10 @@ export type Pack = {
   amount: number;
   currency: "NGN";
   /**
-   * Number of completed content units included. `null` until the product
-   * owner confirms pack contents (spec section 10).
+   * Credits included. A credit is used only when content is successfully
+   * created; publishing uses none. `null` where not yet confirmed (Pro).
    */
-  contentUnits: number | null;
+  credits: number | null;
 };
 
 export const DURATIONS = [7, 14, 21, 30, 60, 90, 180, 365] as const;
@@ -36,6 +36,12 @@ const MOCK_PRICES: Record<number, { basic: number; pro: number }> = {
   365: { basic: 30000, pro: 70000 },
 };
 
+/* Basic credits per duration, from the founder's brief. Pro allowances are not confirmed yet. */
+const BASIC_CREDITS: Record<number, number> = { 7: 3, 14: 6, 21: 9, 30: 15, 60: 27, 90: 39, 180: 78, 365: 159 };
+
+/** Free trial for eligible new users. The backend decides eligibility. */
+export const TRIAL = { days: 14, credits: 6 } as const;
+
 export async function getPacks(): Promise<Pack[]> {
   // TODO(backend): replace with `fetch(`${API_URL}/packs`)` once available.
   return DURATIONS.flatMap((days) =>
@@ -45,7 +51,7 @@ export async function getPacks(): Promise<Pack[]> {
       durationDays: days,
       amount: MOCK_PRICES[days][tier],
       currency: "NGN" as const,
-      contentUnits: null,
+      credits: tier === "basic" ? BASIC_CREDITS[days] : null,
     })),
   );
 }

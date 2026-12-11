@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ButtonLink, NaraLogo } from "@/components/ui";
 
 const LINKS = [
+  { href: "#examples", label: "Examples" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
@@ -27,12 +28,12 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "bg-white/95 shadow-[0_1px_0_var(--line)] backdrop-blur" : "bg-transparent"
+        solid ? "bg-white/90 shadow-[0_1px_0_var(--line)] backdrop-blur" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex h-[76px] max-w-[1340px] items-center justify-between px-5 sm:px-[30px]">
         <Link href="/" aria-label="Nara home">
-          <NaraLogo inverted={!solid} />
+          <NaraLogo />
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -40,7 +41,7 @@ export function Nav() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className={`text-base transition-colors ${solid ? "text-navy hover:text-primary-600" : "text-white/90 hover:text-white"}`}
+                className={"text-base text-navy transition-colors hover:text-primary-600"}
               >
                 {l.label}
               </a>
@@ -51,12 +52,12 @@ export function Nav() {
         <div className="flex items-center gap-4">
           <Link
             href="/login"
-            className={`text-base whitespace-nowrap ${solid ? "text-navy" : "text-white"}`}
+            className={"text-base whitespace-nowrap text-navy"}
           >
             Log in
           </Link>
           <span className="hidden md:block">
-            <ButtonLink href="/login">Get started free</ButtonLink>
+            <ButtonLink href="/login">Create with Nara</ButtonLink>
           </span>
           <button
             type="button"
@@ -67,9 +68,9 @@ export function Nav() {
           >
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
               {open ? (
-                <path d="M6 6l12 12M18 6L6 18" stroke={solid ? "var(--navy)" : "white"} strokeWidth="2" strokeLinecap="round" />
+                <path d="M6 6l12 12M18 6L6 18" stroke="var(--navy)" strokeWidth="2" strokeLinecap="round" />
               ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" stroke={solid ? "var(--navy)" : "white"} strokeWidth="2" strokeLinecap="round" />
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="var(--navy)" strokeWidth="2" strokeLinecap="round" />
               )}
             </svg>
           </button>
@@ -92,7 +93,7 @@ export function Nav() {
             ))}
           </ul>
           <ButtonLink href="/login" className="w-full">
-            Get started free
+            Create with Nara
           </ButtonLink>
         </div>
       )}

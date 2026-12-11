@@ -59,9 +59,9 @@ export function ButtonLink({
 }
 
 /** Small mono pill label used above section headings. */
-export function Eyebrow({ children }: { children: ReactNode }) {
+export function Eyebrow({ children, className = "border-line bg-surface text-body" }: { children: ReactNode; className?: string }) {
   return (
-    <span className="inline-flex items-center rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-[13px] text-body">
+    <span className={`inline-flex items-center rounded-md border px-3 py-1.5 font-mono text-[13px] ${className}`}>
       {children}
     </span>
   );
@@ -84,7 +84,7 @@ export function SectionHeading({
       className={`flex flex-col gap-4 ${centered ? "mx-auto max-w-[620px] items-center text-center" : "max-w-[620px]"}`}
     >
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="text-[32px] leading-[1.15] font-medium tracking-[-1px] text-balance sm:text-[48px]">
+      <h2 className="text-[32px] leading-[1.12] font-bold tracking-[-1px] text-balance text-navy sm:text-[46px]">
         {title}
       </h2>
       {subtitle && (
