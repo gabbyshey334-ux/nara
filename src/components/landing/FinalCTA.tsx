@@ -15,7 +15,7 @@ export function FinalCTA() {
             Your business has stories worth telling. Let Nara help you tell them.
           </p>
           <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-            <ButtonLink href="/login" variant="brand">
+            <ButtonLink href="/signup" variant="brand">
               Create with Nara
             </ButtonLink>
             <ButtonLink href="#examples" variant="light">

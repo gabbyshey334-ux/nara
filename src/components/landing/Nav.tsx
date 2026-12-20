@@ -57,7 +57,7 @@ export function Nav() {
             Log in
           </Link>
           <span className="hidden md:block">
-            <ButtonLink href="/login">Create with Nara</ButtonLink>
+            <ButtonLink href="/signup">Create with Nara</ButtonLink>
           </span>
           <button
             type="button"
@@ -92,7 +92,7 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <ButtonLink href="/login" className="w-full">
+          <ButtonLink href="/signup" className="w-full">
             Create with Nara
           </ButtonLink>
         </div>

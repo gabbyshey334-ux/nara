@@ -114,7 +114,7 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
                   ))}
                 </ul>
                 <ButtonLink
-                  href={pack ? `/login?pack=${pack.id}` : "/login"}
+                  href={pack ? `/signup?pack=${pack.id}` : "/signup"}
                   className="mt-8 w-full"
                 >
                   Choose {copy.name} · {formatDuration(days)}

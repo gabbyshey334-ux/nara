@@ -17,7 +17,7 @@ export function Hero() {
           visual content that help customers understand what you offer and why it matters.
         </p>
         <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <ButtonLink href="/login" className="shadow-[0_14px_30px_-12px_rgba(59,130,246,0.85)]">
+          <ButtonLink href="/signup" className="shadow-[0_14px_30px_-12px_rgba(59,130,246,0.85)]">
             Create with Nara
           </ButtonLink>
           <ButtonLink href="#examples" variant="light">

@@ -23,7 +23,7 @@ export async function Pricing() {
                 Eligible new businesses get {TRIAL.credits} credits to create their first stories before choosing a pack.
               </p>
             </div>
-            <ButtonLink href="/login" className="shrink-0">
+            <ButtonLink href="/signup" className="shrink-0">
               Create with Nara
             </ButtonLink>
           </div>

@@ -16,7 +16,7 @@ const COLUMNS = [
     title: "Account",
     links: [
       ["Log in", "/login"],
-      ["Create with Nara", "/login"],
+      ["Create with Nara", "/signup"],
     ],
   },
   {
