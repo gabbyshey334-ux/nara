@@ -1,3 +1,5 @@
+import { apiFetch } from "./client";
+
 /**
  * Pack pricing.
  *
@@ -41,6 +43,26 @@ const BASIC_CREDITS: Record<number, number> = { 7: 3, 14: 6, 21: 9, 30: 15, 60: 
 
 /** Free trial for eligible new users. The backend decides eligibility. */
 export const TRIAL = { days: 14, credits: 6 } as const;
+
+/** A pack as the backend returns it (GET /packs, public). */
+export type ApiPack = {
+  id: string;
+  code: string;
+  tier: Tier;
+  durationDays: number;
+  currency: "NGN";
+  amount: number;
+  contentUnits: number;
+  imageUnits: number;
+  regenerationLimit: number;
+  active: boolean;
+};
+
+/** Live pack catalogue from the backend (browser or server). */
+export async function fetchPacks(): Promise<ApiPack[]> {
+  const res = await apiFetch<{ packs: ApiPack[] }>("/packs");
+  return res.packs.filter((p) => p.active);
+}
 
 export async function getPacks(): Promise<Pack[]> {
   // TODO(backend): replace with `fetch(`${API_URL}/packs`)` once available.

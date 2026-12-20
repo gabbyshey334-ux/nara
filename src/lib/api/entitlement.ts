@@ -4,7 +4,7 @@
  */
 import { MOCK_MODE, apiFetch, mockDelay } from "./client";
 import { getDemoState } from "./mockDemo";
-import type { Tier } from "./packs";
+import { fetchPacks, type Tier } from "./packs";
 
 export type Entitlement = {
   status: "none" | "active" | "expired";
@@ -20,6 +20,26 @@ export type Entitlement = {
    * (spec section 10); the UI must then avoid showing a number.
    */
   units: { total: number | null; used: number; remaining: number | null };
+  /** Image credits, counted separately by the backend. */
+  images?: { total: number; used: number; remaining: number };
+};
+
+/** Backend dates look like "2026-12-27 20:16:29.40688+00"; Safari can't parse that. */
+export function toIso(value: string) {
+  return new Date(value.replace(" ", "T").replace(/([+-]\d{2})$/, "$1:00")).toISOString();
+}
+
+type ApiEntitlement = {
+  id: string;
+  packId: string;
+  unitsTotal: number;
+  unitsUsed: number;
+  unitsRemaining: number;
+  imagesTotal: number;
+  imagesUsed: number;
+  imagesRemaining: number;
+  activatedAt: string;
+  expiresAt: string;
 };
 
 const DAY = 86_400_000;
@@ -51,7 +71,32 @@ export async function getEntitlement(): Promise<Entitlement> {
     await mockDelay(450);
     return mockEntitlement();
   }
-  return apiFetch<Entitlement>("/me/entitlement");
+  const [credits, packs, history] = await Promise.all([
+    apiFetch<{ entitlements: ApiEntitlement[] }>("/me/credits"),
+    fetchPacks(),
+    apiFetch<{ payments: { status: string }[] }>("/payments/history"),
+  ]);
+  // Several packs can be active at once; show the one that lasts longest, with all credits added up.
+  const active = [...credits.entitlements].sort((a, b) => toIso(b.expiresAt).localeCompare(toIso(a.expiresAt)));
+  const main = active[0];
+  if (!main) {
+    const paidBefore = history.payments.some((p) => p.status === "success");
+    return { status: paidBefore ? "expired" : "none", pack: null, units: { total: null, used: 0, remaining: paidBefore ? 0 : null } };
+  }
+  const pack = packs.find((p) => p.id === main.packId);
+  const sum = (k: keyof ApiEntitlement) => active.reduce((n, e) => n + (e[k] as number), 0);
+  return {
+    status: "active",
+    pack: {
+      id: pack?.code ?? main.packId,
+      tier: pack?.tier ?? "basic",
+      durationDays: pack?.durationDays ?? Math.round((Date.parse(toIso(main.expiresAt)) - Date.parse(toIso(main.activatedAt))) / DAY),
+      startedAt: toIso(main.activatedAt),
+      expiresAt: toIso(main.expiresAt),
+    },
+    units: { total: sum("unitsTotal"), used: sum("unitsUsed"), remaining: sum("unitsRemaining") },
+    images: { total: sum("imagesTotal"), used: sum("imagesUsed"), remaining: sum("imagesRemaining") },
+  };
 }
 
 export function daysLeft(expiresAt: string, now: number = Date.now()) {
