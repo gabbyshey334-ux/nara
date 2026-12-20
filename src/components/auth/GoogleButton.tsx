@@ -39,7 +39,7 @@ export function GoogleButton() {
         type="button"
         onClick={handleClick}
         disabled={state === "loading"}
-        className="flex h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-line bg-white text-base font-medium text-navy transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-wait disabled:opacity-70"
+        className="flex h-[52px] w-full items-center justify-center gap-3 rounded-xl border border-line bg-card text-base font-medium text-navy transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 disabled:cursor-wait disabled:opacity-70"
       >
         {state === "loading" ? (
           <span className="size-5 animate-spin rounded-full border-2 border-line border-t-primary-500" aria-hidden="true" />

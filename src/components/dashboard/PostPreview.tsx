@@ -34,16 +34,16 @@ export function PostPreview({
 
   if (item.visual && isVertical(item)) {
     return (
-      <div className={`relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[22px] bg-navy text-white shadow-[0_24px_60px_-28px_rgba(24,59,102,0.6)] ${className}`}>
+      <div className={`relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[22px] bg-ink text-white shadow-[0_24px_60px_-28px_rgba(24,59,102,0.6)] ${className}`}>
         <div className="absolute inset-0">
           <StoryVisual visual={item.visual} brand={brand} thumb className="size-full" />
         </div>
         <div className="absolute inset-x-3 top-3 flex gap-1" aria-hidden="true">
-          <span className="h-0.5 flex-1 rounded-full bg-white" />
-          <span className="h-0.5 flex-1 rounded-full bg-white/40" />
+          <span className="h-0.5 flex-1 rounded-full bg-card" />
+          <span className="h-0.5 flex-1 rounded-full bg-card/40" />
         </div>
         <div className="absolute inset-x-3 top-6 flex items-center gap-2">
-          <span className="grid size-7 place-items-center rounded-full bg-white text-[10px] font-semibold text-[#3b2412]">{brand}</span>
+          <span className="grid size-7 place-items-center rounded-full bg-card text-[10px] font-semibold text-[#3b2412]">{brand}</span>
           <span className="truncate text-[12px] font-medium drop-shadow">{name}</span>
           <SocialIcon platform={item.platform} variant="mono" size={14} className="ml-auto text-white drop-shadow" />
         </div>
@@ -56,7 +56,7 @@ export function PostPreview({
   }
 
   return (
-    <article className={`overflow-hidden rounded-2xl border border-line bg-white text-left shadow-[0_24px_60px_-30px_rgba(24,59,102,0.45)] ${className}`}>
+    <article className={`overflow-hidden rounded-2xl border border-line bg-card text-left shadow-[0_24px_60px_-30px_rgba(24,59,102,0.45)] ${className}`}>
       <header className="flex items-center gap-2.5 px-3.5 py-3">
         <span className="grid size-8 place-items-center rounded-full bg-[#f7e3c2] text-[11px] font-semibold text-[#3b2412]">{brand}</span>
         <span className="min-w-0 flex-1">

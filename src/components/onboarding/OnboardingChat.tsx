@@ -49,7 +49,7 @@ function UserBubble({ children, muted = false }: { children: React.ReactNode; mu
     <div className="flex justify-end">
       <p
         className={`max-w-[85%] rounded-2xl rounded-br-md px-4 py-3 text-[15px] leading-relaxed whitespace-pre-line sm:max-w-[75%] sm:text-base ${
-          muted ? "bg-surface-2 text-muted italic" : "bg-navy text-white"
+          muted ? "bg-surface-2 text-muted italic" : "bg-ink text-white"
         }`}
       >
         {children}
@@ -142,7 +142,7 @@ export function OnboardingChat() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-line bg-card/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[760px] items-center justify-between gap-4 px-5">
           <Link href="/" aria-label="Nara home">
             <NaraLogo />
@@ -183,7 +183,7 @@ export function OnboardingChat() {
         </div>
       </main>
 
-      <footer className="sticky bottom-0 z-20 border-t border-line bg-white/95 pb-[max(env(safe-area-inset-bottom),16px)] backdrop-blur">
+      <footer className="sticky bottom-0 z-20 border-t border-line bg-card/95 pb-[max(env(safe-area-inset-bottom),16px)] backdrop-blur">
         <div className="mx-auto max-w-[760px] px-5 pt-4">
           {!typing && (
             <AnswerInput

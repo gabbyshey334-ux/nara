@@ -20,7 +20,7 @@ export function SignOutButton() {
           setBusy(false);
         }
       }}
-      className="mt-6 block h-11 rounded-xl border border-line bg-white px-5 text-sm font-medium hover:bg-surface-2 disabled:opacity-60"
+      className="mt-6 block h-11 rounded-xl border border-line bg-card px-5 text-sm font-medium hover:bg-surface-2 disabled:opacity-60"
     >
       {busy ? "Signing out…" : "Sign out"}
     </button>

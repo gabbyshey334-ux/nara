@@ -5,7 +5,7 @@ import { FlowBackground } from "./FlowBackground";
 export function FinalCTA() {
   return (
     <section className="px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="relative isolate overflow-hidden rounded-[32px] bg-navy px-5 py-[90px] text-center text-white sm:py-[120px]">
+      <div className="relative isolate overflow-hidden rounded-[32px] bg-ink px-5 py-[90px] text-center text-white sm:py-[120px]">
         <FlowBackground className="-z-10 opacity-60 [&>div:last-child]:hidden" />
         <Reveal className="mx-auto flex max-w-[720px] flex-col items-center">
           <h2 className="text-[36px] leading-[1.08] font-extrabold tracking-[-1.4px] text-balance sm:text-[60px] sm:tracking-[-2.2px]">

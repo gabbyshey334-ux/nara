@@ -20,7 +20,7 @@ const DAY = 86_400_000;
 
 export function Card({ children, className = "", tone = "line" }: { children: ReactNode; className?: string; tone?: "line" | "soft" }) {
   return (
-    <section className={`rounded-2xl ${tone === "soft" ? "bg-surface" : "border border-line bg-white"} p-5 sm:p-6 ${className}`}>
+    <section className={`rounded-2xl ${tone === "soft" ? "bg-surface" : "border border-line bg-card"} p-5 sm:p-6 ${className}`}>
       {children}
     </section>
   );
@@ -64,7 +64,7 @@ function Ring({ value, total }: { value: number; total: number }) {
   );
 }
 
-const tile = "rounded-2xl border border-line bg-white p-4 sm:p-5";
+const tile = "rounded-2xl border border-line bg-card p-4 sm:p-5";
 const tileLabel = "font-mono text-[11px] tracking-wide text-muted uppercase";
 
 export function StatTiles({
@@ -207,7 +207,7 @@ export function ActivityChart({ activity }: { activity: ActivityDay[] }) {
                 role="radio"
                 aria-checked={range === r}
                 onClick={() => setRange(r)}
-                className={`h-7 rounded-md px-2.5 text-[12px] font-medium transition-colors ${range === r ? "bg-white text-navy shadow-sm" : "text-muted hover:text-navy"}`}
+                className={`h-7 rounded-md px-2.5 text-[12px] font-medium transition-colors ${range === r ? "bg-card text-navy shadow-sm" : "text-muted hover:text-navy"}`}
               >
                 {r} days
               </button>
@@ -257,7 +257,7 @@ export function ActivityChart({ activity }: { activity: ActivityDay[] }) {
                 {on && (
                   <span
                     role="tooltip"
-                    className={`absolute bottom-[calc(100%+6px)] z-10 rounded-lg bg-navy px-2.5 py-1.5 text-left text-[11px] whitespace-nowrap text-white shadow-lg ${i < 3 ? "left-0" : i > days.length - 4 ? "right-0" : "left-1/2 -translate-x-1/2"}`}
+                    className={`absolute bottom-[calc(100%+6px)] z-10 rounded-lg bg-ink px-2.5 py-1.5 text-left text-[11px] whitespace-nowrap text-white shadow-lg ${i < 3 ? "left-0" : i > days.length - 4 ? "right-0" : "left-1/2 -translate-x-1/2"}`}
                   >
                     <span className="block font-medium">{label}</span>
                     <span className="block text-white/80">{d.created} created · {d.published} published</span>
@@ -312,7 +312,7 @@ export function ApprovalQueue({
               <button
                 type="button"
                 onClick={() => onOpen?.(c)}
-                className="group flex w-full items-center gap-3 rounded-xl border border-line bg-white p-3 text-left transition-all hover:border-primary-200 hover:shadow-[0_8px_24px_-16px_rgba(24,59,102,0.5)]"
+                className="group flex w-full items-center gap-3 rounded-xl border border-line bg-card p-3 text-left transition-all hover:border-primary-200 hover:shadow-[0_8px_24px_-16px_rgba(24,59,102,0.5)]"
               >
                 <Thumb item={c} businessName={businessName} />
                 <span className="min-w-0 flex-1">
@@ -497,12 +497,15 @@ export function RecentStories({
   now,
   onOpen,
   emptyAction,
+  showAll = false,
 }: {
   items: ContentItem[];
   businessName: string;
   now: number;
   onOpen?: (item: ContentItem) => void;
   emptyAction?: { href: string; label: string; text: string };
+  /** History lists every story; the dashboard shows the latest six. */
+  showAll?: boolean;
 }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const [query, setQuery] = useState("");
@@ -513,7 +516,7 @@ export function RecentStories({
   );
 
   return (
-    <section aria-labelledby="stories-heading" className="flex flex-col rounded-2xl border border-line bg-white">
+    <section aria-labelledby="stories-heading" className="flex flex-col rounded-2xl border border-line bg-card">
       <div className="flex flex-col gap-3 px-5 pt-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <h2 id="stories-heading" className="text-[17px] font-medium text-navy">Your stories</h2>
         {items.length > 0 && (
@@ -528,7 +531,7 @@ export function RecentStories({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search stories"
-              className="h-9 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm text-navy outline-none placeholder:text-muted focus:border-primary-400 focus:bg-white"
+              className="h-9 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm text-navy outline-none placeholder:text-muted focus:border-primary-400 focus:bg-card"
             />
           </label>
         )}
@@ -581,7 +584,7 @@ export function RecentStories({
             </p>
           ) : (
             <ul className="divide-y divide-line">
-              {shown.slice(0, 6).map((c) => (
+              {(showAll ? shown : shown.slice(0, 6)).map((c) => (
                 <li key={c.id}>
                   <button type="button" onClick={() => onOpen?.(c)} className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-surface sm:px-6">
                     <Thumb item={c} businessName={businessName} />
@@ -604,7 +607,7 @@ export function RecentStories({
               ))}
             </ul>
           )}
-          {shown.length > 6 && (
+          {!showAll && shown.length > 6 && (
             <Link href="/history" className={`block border-t border-line py-3 text-center ${linkCls}`}>
               View all {shown.length}
             </Link>
@@ -640,14 +643,14 @@ export function QuickCreate({
     : "/billing";
 
   const chip = (on: boolean) =>
-    `h-8 rounded-full border px-3 text-[13px] transition-colors ${on ? "border-primary-500 bg-primary-500 text-white" : "border-line bg-white text-body hover:border-primary-200 hover:text-navy"}`;
+    `h-8 rounded-full border px-3 text-[13px] transition-colors ${on ? "border-primary-500 bg-primary-500 text-white" : "border-line bg-card text-body hover:border-primary-200 hover:text-navy"}`;
 
   return (
     <section aria-labelledby="quick-heading" className="relative overflow-hidden rounded-2xl p-5 text-white sm:p-6" style={{ background: "radial-gradient(70% 90% at 100% 100%, rgba(185,230,248,0.55) 0%, transparent 60%), var(--gradient-brand)" }}>
       <h2 id="quick-heading" className="text-[17px] font-medium">What should Nara write about today?</h2>
       <p className="mt-1 text-sm text-white/80">Pick a product and a goal. Nara uses your brand memory for the rest.</p>
 
-      <div className="mt-4 rounded-xl bg-white p-3.5 text-navy sm:p-4">
+      <div className="mt-4 rounded-xl bg-card p-3.5 text-navy sm:p-4">
         <p className="font-mono text-[10px] tracking-wide text-muted uppercase">Product</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {profile.offerings.slice(0, 5).map((o) => (
@@ -716,7 +719,7 @@ export function NextSteps({ actions }: { actions: Action[] }) {
       <CardTitle>Next steps</CardTitle>
       <ul className="mt-4 grid gap-2 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
         {actions.map((a) => {
-          const cls = `flex h-full w-full items-center gap-3 rounded-xl border bg-white p-3 text-left transition-colors hover:border-primary-200 ${a.tone === "danger" ? "border-danger/25" : a.tone === "warn" ? "border-warning/40" : "border-line"}`;
+          const cls = `flex h-full w-full items-center gap-3 rounded-xl border bg-card p-3 text-left transition-colors hover:border-primary-200 ${a.tone === "danger" ? "border-danger/25" : a.tone === "warn" ? "border-warning/40" : "border-line"}`;
           const inner = (
             <>
               <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${a.tone === "danger" ? "bg-danger" : a.tone === "warn" ? "bg-warning" : "bg-primary-400"}`} />

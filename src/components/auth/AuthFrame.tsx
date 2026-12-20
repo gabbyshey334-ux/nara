@@ -29,7 +29,7 @@ export function AuthFrame({ eyebrow, title, subtitle, children }: { eyebrow?: st
         className="relative m-2 hidden items-center justify-center overflow-hidden rounded-3xl lg:flex"
         style={{ background: "radial-gradient(70% 60% at 90% 95%, var(--accent) 0%, transparent 60%), var(--gradient-brand)" }}
       >
-        <div className="w-[330px] animate-float overflow-hidden rounded-3xl bg-white shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
+        <div className="w-[330px] animate-float overflow-hidden rounded-3xl bg-card shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
           <div className="relative aspect-[4/3]">
             <Image src={ex.image} alt="" fill sizes="330px" className="object-cover" style={{ objectPosition: "50% 30%" }} />
           </div>

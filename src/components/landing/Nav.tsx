@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/theme/ThemeControls";
 import { ButtonLink, NaraLogo } from "@/components/ui";
 
 const LINKS = [
@@ -28,7 +29,7 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid ? "bg-white/90 shadow-[0_1px_0_var(--line)] backdrop-blur" : "bg-transparent"
+        solid ? "bg-card/90 shadow-[0_1px_0_var(--line)] backdrop-blur" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex h-[76px] max-w-[1340px] items-center justify-between px-5 sm:px-[30px]">
@@ -49,7 +50,8 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <ThemeToggle />
           <Link
             href="/login"
             className={"text-base whitespace-nowrap text-navy"}
@@ -78,7 +80,7 @@ export function Nav() {
       </nav>
 
       {open && (
-        <div className="border-t border-line bg-white px-5 pb-6 md:hidden">
+        <div className="border-t border-line bg-card px-5 pb-6 md:hidden">
           <ul className="flex flex-col py-2">
             {LINKS.map((l) => (
               <li key={l.href}>

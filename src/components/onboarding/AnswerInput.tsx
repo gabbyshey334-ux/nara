@@ -25,11 +25,11 @@ export function formatAnswer(q: Question, value: AnswerValue): string {
 
 const chip =
   "inline-flex min-h-11 items-center rounded-xl border px-4 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500";
-const chipOff = "border-line bg-white text-navy hover:border-primary-400 hover:bg-primary-50";
+const chipOff = "border-line bg-card text-navy hover:border-primary-400 hover:bg-primary-50";
 const chipOn = "border-primary-500 bg-primary-500 text-white";
 
 const field =
-  "w-full rounded-xl border border-line bg-white px-4 text-base text-navy placeholder:text-muted focus:border-primary-400 focus:ring-4 focus:ring-primary-100 focus:outline-none";
+  "w-full rounded-xl border border-line bg-card px-4 text-base text-navy placeholder:text-muted focus:border-primary-400 focus:ring-4 focus:ring-primary-100 focus:outline-none";
 
 export function AnswerInput({
   question: q,
@@ -252,7 +252,7 @@ export function AnswerInput({
           type="button"
           onClick={add}
           disabled={!listDraft.trim()}
-          className="h-12 shrink-0 rounded-xl border border-line bg-white px-4 text-base font-medium hover:bg-surface disabled:cursor-not-allowed disabled:text-muted"
+          className="h-12 shrink-0 rounded-xl border border-line bg-card px-4 text-base font-medium hover:bg-surface disabled:cursor-not-allowed disabled:text-muted"
         >
           Add
         </button>

@@ -15,7 +15,7 @@ export function TextField({ label, hint, type = "text", ...rest }: { label: stri
         <input
           id={id}
           type={isPassword && show ? "text" : type}
-          className="h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-navy outline-none placeholder:text-muted focus:border-primary-500 focus:ring-4 focus:ring-primary-100"
+          className="h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-navy outline-none placeholder:text-muted focus:border-primary-500 focus:ring-4 focus:ring-primary-100"
           {...rest}
         />
         {isPassword && (

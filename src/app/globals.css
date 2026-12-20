@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark theme: <html class="dark">, set before paint by the script in app/layout.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Nara design tokens: the official Nara website colour system (from the logo).
  * Every colour in the UI reads from these variables. Change a colour here, not in components.
@@ -43,12 +46,60 @@
   --danger: #dc2626;
   --danger-50: #fef2f2;
 
+  /* Theme surfaces (the dark theme overrides these) */
+  --page: #ffffff; /* page background */
+  --card: #ffffff; /* cards, sheets, inputs */
+  --ink: #183b66; /* navy panels that carry white text */
+  --on-accent: #183b66; /* text on the light accent colour */
+
   /* Brand gradient and shadow tint */
   --gradient-brand: linear-gradient(120deg, #183b66 0%, #3b82f6 65%, #b9e6f8 100%);
   --shadow-tint: 24 59 102; /* navy as r g b, for rgb(var(--shadow-tint) / a) */
 }
 
+/*
+ * Dark theme. The brand stays recognisable: navy panels stay navy, the blue stays blue,
+ * and only surfaces and text flip. Tuned so body text keeps at least 7:1 contrast.
+ */
+.dark {
+  color-scheme: dark;
+
+  --navy: #e8eef8; /* headings become light */
+  --accent: #b9e6f8;
+  --base: #0e1726;
+
+  --primary-50: #132440;
+  --primary-100: #18304f;
+  --primary-200: #22426b;
+  --primary-400: #60a5fa;
+  --primary-600: #60a5fa;
+  --primary-700: #a9cbfd;
+
+  --surface: #0e1726;
+  --surface-2: #16233a;
+  --accent-soft: #10293a;
+  --body: #c4d0e0;
+  --muted: #8b9cb4;
+  --line: #233148;
+
+  --success: #4ade80;
+  --success-50: #0e2a1b;
+  --warning: #fbbf24;
+  --warning-50: #2a2110;
+  --danger: #f87171;
+  --danger-50: #2d1316;
+
+  --page: #0a111d;
+  --card: #111b2c;
+  --ink: #132a4b;
+  --shadow-tint: 0 0 0;
+}
+
 @theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-on-accent: var(--on-accent);
   --color-primary-50: var(--primary-50);
   --color-primary-100: var(--primary-100);
   --color-primary-200: var(--primary-200);
@@ -114,7 +165,7 @@ html {
 }
 
 body {
-  background: var(--white);
+  background: var(--page);
   color: var(--navy);
   font-family: var(--font-manrope), system-ui, sans-serif;
 }

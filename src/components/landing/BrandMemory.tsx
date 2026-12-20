@@ -16,7 +16,7 @@ const MEMORY = [
 
 export function BrandMemory() {
   return (
-    <section id="features" aria-labelledby="memory-title" className="relative isolate scroll-mt-24 overflow-hidden bg-navy py-[90px] text-white sm:py-[130px]">
+    <section id="features" aria-labelledby="memory-title" className="relative isolate scroll-mt-24 overflow-hidden bg-ink py-[90px] text-white sm:py-[130px]">
       <FlowBackground className="-z-10 opacity-40 [&>div:last-child]:hidden" threads={false} />
       <Container>
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
@@ -41,7 +41,7 @@ export function BrandMemory() {
 
           <Reveal delay={120}>
             <div className="rounded-[28px] bg-white/10 p-2 ring-1 ring-white/15 backdrop-blur">
-              <div className="rounded-[22px] bg-white p-5 text-navy sm:p-6">
+              <div className="rounded-[22px] bg-card p-5 text-navy sm:p-6">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-[15px] font-semibold">Your brand memory</p>
                   <span className="rounded-full bg-success-50 px-2.5 py-1 font-mono text-[11px] text-success">Used in every story</span>

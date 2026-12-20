@@ -50,8 +50,8 @@ export function WhyNara() {
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
           {REASONS.map((r, i) => (
             <Reveal key={r.title} delay={(i % 3) * 80} className={`${r.wide ? "lg:col-span-2" : ""} ${i === REASONS.length - 1 ? "sm:col-span-2" : ""}`}>
-              <div className={`flex h-full flex-col rounded-[24px] p-6 sm:p-7 ${i === 0 ? "bg-navy text-white" : "bg-surface ring-1 ring-line"}`}>
-                <span className={`grid size-11 place-items-center rounded-xl ${i === 0 ? "bg-white/10 text-accent" : "bg-white text-primary-500 ring-1 ring-line"}`}>
+              <div className={`flex h-full flex-col rounded-[24px] p-6 sm:p-7 ${i === 0 ? "bg-ink text-white" : "bg-surface ring-1 ring-line"}`}>
+                <span className={`grid size-11 place-items-center rounded-xl ${i === 0 ? "bg-white/10 text-accent" : "bg-card text-primary-500 ring-1 ring-line"}`}>
                   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                     {r.icon}
                   </svg>

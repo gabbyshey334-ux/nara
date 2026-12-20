@@ -100,7 +100,7 @@ export function NotificationSettings() {
   const canToggle = state === "on" || state === "off";
 
   return (
-    <section aria-labelledby="notif-title" className="rounded-2xl bg-white p-6 ring-1 ring-line sm:p-8">
+    <section aria-labelledby="notif-title" className="rounded-2xl bg-card p-6 ring-1 ring-line sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 id="notif-title" className="text-[20px] font-bold text-navy">

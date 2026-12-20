@@ -16,7 +16,7 @@ function Action({ children, primary = false }: { children: React.ReactNode; prim
 /** Brand Memory, shown as a small floating card. */
 function MemoryCard() {
   return (
-    <div className="w-[250px] rounded-2xl bg-white/95 p-4 text-left shadow-[0_24px_60px_-28px_rgba(24,59,102,0.55)] ring-1 ring-line backdrop-blur">
+    <div className="w-[250px] rounded-2xl bg-card/95 p-4 text-left shadow-[0_24px_60px_-28px_rgba(24,59,102,0.55)] ring-1 ring-line backdrop-blur">
       <p className="flex items-center gap-2 font-mono text-[10px] tracking-wide text-primary-600 uppercase">
         <span className="size-1.5 rounded-full bg-success" /> Brand memory
       </p>
@@ -40,7 +40,7 @@ function MemoryCard() {
 /** "What needs improvement?" chips (brief section 13). */
 function FeedbackCard() {
   return (
-    <div className="w-[260px] rounded-2xl bg-white/95 p-4 text-left shadow-[0_24px_60px_-28px_rgba(24,59,102,0.55)] ring-1 ring-line backdrop-blur">
+    <div className="w-[260px] rounded-2xl bg-card/95 p-4 text-left shadow-[0_24px_60px_-28px_rgba(24,59,102,0.55)] ring-1 ring-line backdrop-blur">
       <p className="text-[13px] font-medium text-navy">Want it different?</p>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {["Make it more Nigerian", "Shorter", "Try another angle", "Too formal"].map((c, i) => (
@@ -71,8 +71,8 @@ export function HeroVisual() {
         <FeedbackCard />
       </div>
 
-      <div className="overflow-hidden rounded-[28px] bg-white/70 p-2 shadow-[0_50px_120px_-50px_rgba(24,59,102,0.6)] ring-1 ring-white backdrop-blur">
-        <div className="overflow-hidden rounded-[22px] bg-white text-left ring-1 ring-line">
+      <div className="overflow-hidden rounded-[28px] bg-card/70 p-2 shadow-[0_50px_120px_-50px_rgba(24,59,102,0.6)] ring-1 ring-white backdrop-blur">
+        <div className="overflow-hidden rounded-[22px] bg-card text-left ring-1 ring-line">
           <div className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
             <span className="grid size-8 place-items-center rounded-full bg-[#25D366]/10">
               <SocialIcon platform={EX.platform} size={16} />

@@ -4,7 +4,7 @@ const STYLES: Record<PublishStatus, string> = {
   draft: "bg-surface-2 text-body",
   ready_for_approval: "bg-primary-50 text-primary-700 ring-1 ring-primary-200",
   approved: "bg-primary-100 text-primary-700",
-  scheduled: "bg-white text-navy ring-1 ring-line",
+  scheduled: "bg-card text-navy ring-1 ring-line",
   published: "bg-success-50 text-success ring-1 ring-success/20",
   failed: "bg-danger-50 text-danger ring-1 ring-danger/20",
 };

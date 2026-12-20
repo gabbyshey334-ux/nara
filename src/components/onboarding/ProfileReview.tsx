@@ -23,7 +23,7 @@ export function ReviewRow({
   const missing = !q.optional && !isAnswered(q, value);
 
   return (
-    <div className={`rounded-xl border bg-white p-5 ${missing ? "border-primary-400" : "border-line"}`}>
+    <div className={`rounded-xl border bg-card p-5 ${missing ? "border-primary-400" : "border-line"}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h3 className="font-mono text-[12px] tracking-wide text-muted uppercase">
@@ -141,7 +141,7 @@ export function ProfileReview({
         </div>
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 pb-[max(env(safe-area-inset-bottom),16px)] backdrop-blur">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card/95 pb-[max(env(safe-area-inset-bottom),16px)] backdrop-blur">
         <div className="mx-auto max-w-[760px] px-5 pt-4">
           {status === "error" && (
             <p role="alert" className="mb-3 rounded-lg bg-primary-50 px-3 py-2 text-sm text-primary-700">

@@ -52,7 +52,7 @@ export function FAQ() {
               <details
                 key={f.q}
                 open={i === 0}
-                className="group rounded-xl border border-line bg-white p-5 open:bg-surface"
+                className="group rounded-xl border border-line bg-card p-5 open:bg-surface"
               >
                 <summary className="flex cursor-pointer items-center justify-between gap-4 text-base font-medium sm:text-[17px]">
                   {f.q}

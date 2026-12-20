@@ -32,7 +32,7 @@ export function ContentTypes() {
         <ul className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-3 sm:mt-16 sm:grid-cols-2 lg:grid-cols-5">
           {TYPES.map((t, i) => (
             <Reveal as="li" key={t.name} delay={(i % 5) * 60}>
-              <div className="group flex h-full flex-col rounded-2xl bg-white p-5 ring-1 ring-line transition-all hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(24,59,102,0.5)]">
+              <div className="group flex h-full flex-col rounded-2xl bg-card p-5 ring-1 ring-line transition-all hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(24,59,102,0.5)]">
                 <span className={`w-fit rounded-full px-2.5 py-1 font-mono text-[10px] tracking-wide uppercase ${TONES[i % TONES.length]}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>

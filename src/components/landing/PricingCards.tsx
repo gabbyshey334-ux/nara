@@ -57,7 +57,7 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
                 aria-checked={active}
                 onClick={() => setDays(d)}
                 className={`h-10 shrink-0 rounded-lg px-2 text-sm font-medium whitespace-nowrap transition-colors sm:px-4 ${
-                  active ? "bg-primary-500 text-white" : "text-body hover:bg-white hover:text-navy"
+                  active ? "bg-primary-500 text-white" : "text-body hover:bg-card hover:text-navy"
                 }`}
               >
                 {d === 365 ? "1 year" : `${d} days`}
@@ -77,7 +77,7 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
               key={tier}
               className={`flex flex-col rounded-xl p-6 ${pro ? "bg-primary-500 text-white" : "bg-surface text-navy"}`}
             >
-              <div className="rounded-xl bg-white p-5 text-navy">
+              <div className="rounded-xl bg-card p-5 text-navy">
                 <h3 className="text-[22px] font-medium">{copy.name}</h3>
                 <p className="mt-2 max-w-[360px] text-base leading-relaxed text-body">{copy.blurb}</p>
                 <div className="mt-6 flex items-end gap-2">

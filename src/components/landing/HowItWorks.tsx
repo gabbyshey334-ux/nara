@@ -114,7 +114,7 @@ function PickStage({ t }: { t: number }) {
           </Chip>
         </div>
       </div>
-      <div className={`flex h-11 items-center justify-center rounded-xl text-[14px] font-medium transition-all duration-300 ${platform ? "bg-navy text-white" : "bg-surface-2 text-muted"}`}>
+      <div className={`flex h-11 items-center justify-center rounded-xl text-[14px] font-medium transition-all duration-300 ${platform ? "bg-ink text-white" : "bg-surface-2 text-muted"}`}>
         {platform ? "Developing your story…" : "Create story"}
       </div>
     </div>
@@ -168,14 +168,14 @@ function RefineStage({ t }: { t: number }) {
         <p className="font-semibold text-navy">{STORY.after[0]}</p>
         <p>
           That soft middle, the golden outside and the perfect combination with{" "}
-          <mark className={`rounded px-0.5 transition-colors duration-500 ${done ? "bg-accent text-navy" : "bg-transparent text-body"}`}>tea, akara or fried egg</mark>.
+          <mark className={`rounded px-0.5 transition-colors duration-500 ${done ? "bg-accent text-on-accent" : "bg-transparent text-body"}`}>tea, akara or fried egg</mark>.
         </p>
       </div>
       <div>
         <p className="text-[13px] font-medium text-navy">Want it different?</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {["Too generic", "Make it more Nigerian", "Shorter", "Try another angle"].map((c, i) => (
-            <span key={c} className={`rounded-full px-3 py-1.5 text-[12px] transition-all duration-300 ${picked && i === 1 ? "scale-105 bg-primary-500 text-white" : "bg-white text-body ring-1 ring-line"}`}>
+            <span key={c} className={`rounded-full px-3 py-1.5 text-[12px] transition-all duration-300 ${picked && i === 1 ? "scale-105 bg-primary-500 text-white" : "bg-card text-body ring-1 ring-line"}`}>
               {c}
             </span>
           ))}
@@ -194,7 +194,7 @@ function ShareStage({ t }: { t: number }) {
   const ready = t > 1900;
   return (
     <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] sm:items-center">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-navy">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-ink">
         <Image src={STORY.image} alt="" fill sizes="260px" className={`object-cover transition-all duration-1000 ${sharp ? "blur-0 scale-100" : "scale-110 blur-xl"}`} style={{ objectPosition: STORY.focus }} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <span className={`absolute top-3 left-3 grid size-10 place-items-center rounded-xl bg-white text-[12px] font-bold text-[#7c3f12] shadow-md transition-all duration-500 ${logo ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}>
@@ -262,7 +262,7 @@ export function HowItWorks() {
 
   return (
     <section id="how-it-works" className="scroll-mt-24 px-3 pb-[80px] sm:px-5 sm:pb-[120px]">
-      <div ref={ref} className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] bg-navy px-5 py-16 text-white sm:px-10 sm:py-24">
+      <div ref={ref} className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] bg-ink px-5 py-16 text-white sm:px-10 sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 size-[520px] rounded-full bg-primary-500/40 blur-[120px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 size-[420px] rounded-full bg-accent/25 blur-[120px]" />
 
@@ -293,7 +293,7 @@ export function HowItWorks() {
                       className={`w-full rounded-2xl px-5 py-4 text-left transition-colors ${active ? "bg-white/10" : "hover:bg-white/5"}`}
                     >
                       <span className="flex items-center gap-3">
-                        <span className={`grid size-7 shrink-0 place-items-center rounded-full font-mono text-[12px] transition-colors ${active ? "bg-accent text-navy" : "bg-white/10 text-white/60"}`}>
+                        <span className={`grid size-7 shrink-0 place-items-center rounded-full font-mono text-[12px] transition-colors ${active ? "bg-accent text-on-accent" : "bg-white/10 text-white/60"}`}>
                           {i + 1}
                         </span>
                         <span className={`text-[17px] font-medium ${active ? "text-white" : "text-white/60"}`}>{s.title}</span>
@@ -321,7 +321,7 @@ export function HowItWorks() {
 
             <div className="order-1 lg:order-2" aria-live="off">
               <div className="mx-auto max-w-[520px] rounded-[28px] bg-white/10 p-2 ring-1 ring-white/15 backdrop-blur">
-                <div className="overflow-hidden rounded-[22px] bg-white text-left text-navy shadow-2xl">
+                <div className="overflow-hidden rounded-[22px] bg-card text-left text-navy shadow-2xl">
                   <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
                     {["#f87171", "#fbbf24", "#34d399"].map((c) => (
                       <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />

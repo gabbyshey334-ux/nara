@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { getCurrentUser, type User } from "@/lib/api/auth";
 import { getProfile, type BusinessProfile } from "@/lib/api/profile";
+import { ThemeToggle } from "@/components/theme/ThemeControls";
 import { NaraLogo } from "@/components/ui";
 
 type Session = {
@@ -124,12 +125,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <SessionContext.Provider value={value}>
-      <div className="min-h-dvh bg-white lg:grid lg:grid-cols-[256px_1fr]">
+      <div className="min-h-dvh bg-card lg:grid lg:grid-cols-[256px_1fr]">
         {/* Desktop sidebar */}
         <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface px-4 py-5 lg:flex">
-          <Link href="/dashboard" aria-label="Nara dashboard" className="px-2">
-            <NaraLogo />
-          </Link>
+          <div className="flex items-center justify-between">
+            <Link href="/dashboard" aria-label="Nara dashboard" className="px-2">
+              <NaraLogo />
+            </Link>
+            <ThemeToggle />
+          </div>
           <Link
             href="/create"
             className="mt-7 flex h-11 items-center justify-center gap-2 rounded-xl bg-primary-500 text-[15px] font-medium text-white hover:bg-primary-600"
@@ -143,7 +147,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 href={n.href}
                 aria-current={active(n.href) ? "page" : undefined}
                 className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-colors ${
-                  active(n.href) ? "bg-white font-medium text-navy shadow-[0_1px_0_var(--line)]" : "text-body hover:bg-white/60 hover:text-navy"
+                  active(n.href) ? "bg-card font-medium text-navy shadow-[0_1px_0_var(--line)]" : "text-body hover:bg-card/60 hover:text-navy"
                 }`}
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className={active(n.href) ? "text-primary-500" : ""}>
@@ -156,7 +160,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link
             href="/settings"
             aria-current={active("/settings") ? "page" : undefined}
-            className={`mt-auto flex items-center gap-3 rounded-xl p-2 hover:bg-white/60 ${active("/settings") ? "bg-white" : ""}`}
+            className={`mt-auto flex items-center gap-3 rounded-xl p-2 hover:bg-card/60 ${active("/settings") ? "bg-card" : ""}`}
           >
             <Initials name={session.user.name} />
             <span className="min-w-0">
@@ -168,13 +172,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="flex min-w-0 flex-col">
           {/* Mobile top bar */}
-          <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-white/95 px-4 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-card/95 px-4 backdrop-blur lg:hidden">
             <Link href="/dashboard" aria-label="Nara dashboard">
               <NaraLogo />
             </Link>
-            <Link href="/settings" aria-label="Account settings">
-              <Initials name={session.user.name} />
-            </Link>
+            <span className="flex items-center gap-1">
+              <ThemeToggle />
+              <Link href="/settings" aria-label="Account settings">
+                <Initials name={session.user.name} />
+              </Link>
+            </span>
           </header>
 
           <main className="flex-1 px-4 pt-6 pb-28 sm:px-8 lg:px-10 lg:pt-10 lg:pb-16">{children}</main>
@@ -182,7 +189,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {/* Mobile bottom tabs */}
           <nav
             aria-label="Main"
-            className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+            className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
           >
             {NAV.map((n) => {
               const on = active(n.href);

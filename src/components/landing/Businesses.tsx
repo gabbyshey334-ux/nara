@@ -39,7 +39,7 @@ export function Businesses() {
                 <p className="relative mt-1.5 text-[15px] text-body">{g.body}</p>
                 <ul className="relative mt-6 flex flex-wrap gap-2">
                   {g.items.map((it) => (
-                    <li key={it} className="rounded-full bg-white px-3.5 py-2 text-[14px] font-medium text-navy ring-1 ring-line">
+                    <li key={it} className="rounded-full bg-card px-3.5 py-2 text-[14px] font-medium text-navy ring-1 ring-line">
                       {it}
                     </li>
                   ))}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SignOutButton } from "@/components/app/SignOutButton";
 import { NotificationSettings } from "@/components/settings/NotificationSettings";
+import { AppearanceSettings } from "@/components/theme/ThemeControls";
 
 export const metadata: Metadata = { title: "Account settings · Nara" };
 
@@ -10,9 +11,10 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-[760px]">
       <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">Account settings</h1>
-      <p className="mt-3 max-w-[560px] text-base leading-relaxed text-body">Notifications, your account details and connected social accounts.</p>
+      <p className="mt-3 max-w-[560px] text-base leading-relaxed text-body">Appearance, notifications, your account details and connected social accounts.</p>
 
       <div className="mt-8 flex flex-col gap-6">
+        <AppearanceSettings />
         <NotificationSettings />
 
         <section className="rounded-2xl bg-surface p-6 sm:p-8">

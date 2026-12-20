@@ -163,7 +163,7 @@ export function Dashboard() {
         </p>
       )}
       {data.pendingPack && e.status !== "active" && (
-        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-primary-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-primary-200 bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-navy">You picked a pack before signing in. Ready to finish buying it?</p>
           <Link href={`/billing?pack=${encodeURIComponent(data.pendingPack)}`} className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-primary-500 px-4 text-sm font-medium text-white hover:bg-primary-600">
             Continue to checkout
@@ -260,7 +260,7 @@ export function Dashboard() {
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-4 md:bottom-8">
         {toast && (
-          <p key={toast.id} className="animate-[toastIn_.25s_ease] rounded-xl bg-navy px-4 py-3 text-[14px] text-white shadow-xl">
+          <p key={toast.id} className="animate-[toastIn_.25s_ease] rounded-xl bg-ink px-4 py-3 text-[14px] text-white shadow-xl">
             {toast.message}
           </p>
         )}
@@ -281,7 +281,7 @@ function DemoSwitcher({ value, onChange }: { value: DemoState; onChange: (s: Dem
             role="radio"
             aria-checked={value === s.value}
             onClick={() => onChange(s.value)}
-            className={`h-9 rounded-lg px-3 text-sm ${value === s.value ? "bg-navy text-white" : "bg-surface text-body hover:text-navy"}`}
+            className={`h-9 rounded-lg px-3 text-sm ${value === s.value ? "bg-ink text-white" : "bg-surface text-body hover:text-navy"}`}
           >
             {s.label}
           </button>

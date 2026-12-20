@@ -19,7 +19,7 @@ function Before({ ex }: { ex: Example }) {
 
 function After({ ex }: { ex: Example }) {
   return (
-    <div className="relative flex h-full flex-col rounded-2xl bg-white p-5 shadow-[0_24px_60px_-30px_rgba(24,59,102,0.45)] ring-1 ring-primary-200 sm:p-6">
+    <div className="relative flex h-full flex-col rounded-2xl bg-card p-5 shadow-[0_24px_60px_-30px_rgba(24,59,102,0.45)] ring-1 ring-primary-200 sm:p-6">
       <p className="flex items-center gap-2 font-mono text-[11px] tracking-wide text-primary-600 uppercase">
         <span className="size-1.5 rounded-full bg-primary-500" /> After Nara
       </p>
@@ -40,13 +40,13 @@ function After({ ex }: { ex: Example }) {
 
 function Photo({ ex, className = "" }: { ex: Example; className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-navy ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl bg-ink ${className}`}>
       <Image src={ex.image} alt={`${ex.kind}: example product photo`} fill sizes="(max-width: 1024px) 100vw, 340px" className="object-cover" style={{ objectPosition: ex.focus }} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20" />
       <div className="absolute inset-x-3 top-3 flex items-center gap-2 text-white">
-        <span className="grid size-8 place-items-center rounded-full bg-white text-[11px] font-bold text-navy">{initials(ex.business)}</span>
+        <span className="grid size-8 place-items-center rounded-full bg-card text-[11px] font-bold text-navy">{initials(ex.business)}</span>
         <span className="truncate text-[13px] font-medium drop-shadow">{ex.business}</span>
-        <span className="ml-auto grid size-7 place-items-center rounded-full bg-white/90" title={PLATFORMS[ex.platform].name}>
+        <span className="ml-auto grid size-7 place-items-center rounded-full bg-card/90" title={PLATFORMS[ex.platform].name}>
           <SocialIcon platform={ex.platform} size={14} />
         </span>
       </div>
@@ -75,7 +75,7 @@ export function Transformation() {
         <div className="mt-12 space-y-6 sm:mt-16 sm:space-y-8">
           {EXAMPLES.map((ex, i) => (
             <Reveal key={ex.id}>
-              <article aria-label={ex.kind} className="rounded-[28px] bg-white p-3 ring-1 ring-line sm:p-4">
+              <article aria-label={ex.kind} className="rounded-[28px] bg-card p-3 ring-1 ring-line sm:p-4">
                 <div
                   className={`grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4 lg:items-stretch ${
                     i === 1

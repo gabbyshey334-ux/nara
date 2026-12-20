@@ -38,7 +38,7 @@ export function ContentRescue() {
             </p>
             <ul className="mt-7 flex flex-wrap gap-2" aria-label="Rescue options">
               {ACTIONS.map((a) => (
-                <li key={a} className={`rounded-full px-3.5 py-2 text-[13px] font-medium ${a === "Turn it into a story" ? "bg-primary-500 text-white" : "bg-white text-navy ring-1 ring-line"}`}>
+                <li key={a} className={`rounded-full px-3.5 py-2 text-[13px] font-medium ${a === "Turn it into a story" ? "bg-primary-500 text-white" : "bg-card text-navy ring-1 ring-line"}`}>
                   {a}
                 </li>
               ))}
@@ -47,7 +47,7 @@ export function ContentRescue() {
 
           <Reveal delay={120}>
             <div className="relative grid gap-4">
-              <div className="rounded-2xl bg-white p-5 ring-1 ring-line sm:mr-16">
+              <div className="rounded-2xl bg-card p-5 ring-1 ring-line sm:mr-16">
                 <p className="font-mono text-[11px] tracking-wide text-muted uppercase">What you pasted</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-body">{PASTED}</p>
               </div>
@@ -59,7 +59,7 @@ export function ContentRescue() {
                 Turn it into a story
               </div>
 
-              <div className="rounded-2xl bg-white p-5 shadow-[0_30px_70px_-36px_rgba(24,59,102,0.55)] ring-1 ring-primary-200 sm:ml-16 sm:p-6">
+              <div className="rounded-2xl bg-card p-5 shadow-[0_30px_70px_-36px_rgba(24,59,102,0.55)] ring-1 ring-primary-200 sm:ml-16 sm:p-6">
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-mono text-[11px] tracking-wide text-primary-600 uppercase">Rescued</p>
                   <p className="text-[12px] text-muted">Crown &amp; Coils · hair studio</p>

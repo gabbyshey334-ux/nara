@@ -50,8 +50,8 @@ export function StoryDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-end sm:items-stretch" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <button type="button" aria-label="Close preview" tabIndex={-1} onClick={onClose} className="absolute inset-0 animate-[fadeIn_.2s_ease] bg-navy/40 backdrop-blur-[2px]" />
-      <div className="relative flex max-h-[92dvh] w-full animate-[sheetUp_.28s_cubic-bezier(.2,.8,.2,1)] flex-col rounded-t-3xl bg-white shadow-2xl sm:max-h-none sm:w-[480px] sm:animate-[drawerIn_.28s_cubic-bezier(.2,.8,.2,1)] sm:rounded-none sm:rounded-l-3xl">
+      <button type="button" aria-label="Close preview" tabIndex={-1} onClick={onClose} className="absolute inset-0 animate-[fadeIn_.2s_ease] bg-ink/40 backdrop-blur-[2px]" />
+      <div className="relative flex max-h-[92dvh] w-full animate-[sheetUp_.28s_cubic-bezier(.2,.8,.2,1)] flex-col rounded-t-3xl bg-card shadow-2xl sm:max-h-none sm:w-[480px] sm:animate-[drawerIn_.28s_cubic-bezier(.2,.8,.2,1)] sm:rounded-none sm:rounded-l-3xl">
         <span aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-line sm:hidden" />
         <StoryPanelHeader item={item} onClose={onClose} closeRef={closeRef} />
 
@@ -257,7 +257,7 @@ export function StoryPanelBody({
         <button type="button" onClick={copyCaption} className="h-11 rounded-xl border border-line px-4 text-[14px] font-medium text-navy hover:bg-surface">
           Copy caption
         </button>
-        {item.status === "ready_for_approval" && (
+        {(item.status === "ready_for_approval" || item.status === "approved") && (
           <Link href={`/create?draft=${item.id}`} className="flex h-11 items-center justify-center rounded-xl border border-line px-4 text-[14px] font-medium text-navy hover:bg-surface">
             Edit
           </Link>

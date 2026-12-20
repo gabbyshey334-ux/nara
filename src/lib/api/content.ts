@@ -144,15 +144,25 @@ const USE_BACKEND_CARD = false;
 const APPROVED_KEY = "nara.approved";
 const approvedIds = () => new Set<string>(JSON.parse(localStorage.getItem(APPROVED_KEY) ?? "[]"));
 
-/** The backend doesn't record the platform yet, so it is read from the objective text. */
-function platformFrom(text: string | undefined): PlatformId {
-  const t = (text ?? "").toLowerCase();
-  return PLATFORM_ORDER.find((p) => t.includes(PLATFORMS[p].name.toLowerCase().split(" ")[0])) ?? "instagram";
+/**
+ * The backend doesn't store platform or format yet, so Create writes them into the objective
+ * ("For Instagram (Story). Goal: …") and they are read back from there.
+ */
+export function buildObjective(o: { platform: PlatformId; format: string; goal: string; notes?: string }) {
+  const notes = o.notes?.trim();
+  return `For ${PLATFORMS[o.platform].name} (${o.format}). Goal: ${o.goal}.${notes ? ` ${notes}` : ""}`;
+}
+
+function parseObjective(text: string | undefined): { platform: PlatformId; format: string; goal: string } {
+  const t = text ?? "";
+  const m = t.match(/^For (.+?) \((.+?)\)\. Goal: (.+?)\./);
+  const platform = (m && PLATFORM_ORDER.find((p) => PLATFORMS[p].name === m[1])) || "instagram";
+  return { platform, format: m?.[2] ?? "Post", goal: m?.[3] ?? t };
 }
 
 function fromApi(c: ApiSavedContent, gen: ApiGeneration | undefined, offerings: Map<string, string>, approved: Set<string>): ContentItem {
   const b = c.body;
-  const objective = gen?.input?.objective ?? "";
+  const parsed = parseObjective(gen?.input?.objective);
   return {
     id: c.id,
     angle: b.angle,
@@ -160,9 +170,9 @@ function fromApi(c: ApiSavedContent, gen: ApiGeneration | undefined, offerings: 
     body: [b.narrative, b.valueExplanation].filter(Boolean).join("\n\n"),
     cta: b.cta,
     productName: (gen?.offering_id && offerings.get(gen.offering_id)) || c.title,
-    platform: platformFrom(gen?.input?.platform ?? objective),
-    format: "Story",
-    objective,
+    platform: parsed.platform,
+    format: parsed.format,
+    objective: parsed.goal,
     status: approved.has(c.id) ? "approved" : "ready_for_approval",
     visual: {
       tone: "night",
@@ -195,6 +205,83 @@ async function loadContent(): Promise<ContentItem[]> {
 }
 
 /* ---------------- API ---------------- */
+
+export type CreateInput = {
+  offeringId: string;
+  productName: string;
+  platform: PlatformId;
+  format: string;
+  goal: string;
+  notes?: string;
+};
+
+/** Writes one story. Uses one credit, only when it succeeds. Takes a few seconds. */
+export async function createStory(input: CreateInput, signal?: AbortSignal): Promise<ContentItem> {
+  if (MOCK_MODE) {
+    await mockDelay(3200);
+    if (signal?.aborted) throw new DOMException("Cancelled", "AbortError");
+    const item: ContentItem = {
+      id: crypto.randomUUID(),
+      angle: "A small everyday moment your customer will recognise",
+      hook: `Still looking for the right ${input.productName.toLowerCase()}?`,
+      body: `Here is why our customers keep coming back for ${input.productName}. It is made with care, it does what it promises, and it fits into a busy Lagos day without fuss.`,
+      cta: "Send us a message to order yours today.",
+      productName: input.productName,
+      platform: input.platform,
+      format: input.format,
+      objective: input.goal,
+      status: "ready_for_approval",
+      visual: { tone: "wheat", headline: input.productName },
+      account: null,
+      publishMode: "download",
+      scheduledFor: null,
+      publishedAt: null,
+      error: null,
+      createdAt: new Date().toISOString(),
+    };
+    writeMock([item, ...readMock()]);
+    return item;
+  }
+  const res = await apiFetch<{ content: ApiSavedContent }>("/generations/story", {
+    method: "POST",
+    body: JSON.stringify({ offeringId: input.offeringId, objective: buildObjective(input) }),
+    signal,
+  });
+  const item = (await loadContent()).find((c) => c.id === res.content.id);
+  if (!item) throw new ApiError("Your story was created but couldn't be loaded. Find it in History.", 500, "load_failed");
+  return item;
+}
+
+/** Saves text changes. Free: editing never uses a credit. */
+export async function editStory(id: string, edits: { hook: string; body: string; cta: string }): Promise<ContentItem> {
+  if (MOCK_MODE) {
+    await mockDelay(500);
+    const items = readMock();
+    const item = items.find((c) => c.id === id);
+    if (!item) throw new ApiError("Story not found", 404, "not_found");
+    Object.assign(item, edits);
+    writeMock(items);
+    return { ...item };
+  }
+  // PATCH replaces the whole body, so the current one is read first and merged.
+  const { content } = await apiFetch<{ content: ApiSavedContent }>(`/generations/content/${id}`);
+  await apiFetch(`/generations/content/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ body: { ...content.body, hook: edits.hook, narrative: edits.body, valueExplanation: "", cta: edits.cta } }),
+  });
+  const item = (await loadContent()).find((c) => c.id === id);
+  if (!item) throw new ApiError("Story not found", 404, "not_found");
+  return item;
+}
+
+export async function deleteStory(id: string): Promise<void> {
+  if (MOCK_MODE) {
+    await mockDelay(400);
+    writeMock(readMock().filter((c) => c.id !== id));
+    return;
+  }
+  await apiFetch(`/generations/content/${id}`, { method: "DELETE" });
+}
 
 export async function listContent({ limit = 50 }: { limit?: number } = {}): Promise<ContentItem[]> {
   if (MOCK_MODE) {

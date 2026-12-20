@@ -4,15 +4,15 @@ import type { ComponentProps, ReactNode } from "react";
 
 /** Official Nara wordmark (public/brand). `inverted` is the all-white version for dark backgrounds. */
 export function NaraLogo({ inverted = false, className = "h-8" }: { inverted?: boolean; className?: string }) {
+  if (inverted) {
+    return <Image src="/brand/nara-wordmark-white.png" alt="Nara" width={748} height={251} priority className={`w-auto ${className}`} />;
+  }
+  // The navy wordmark disappears on the dark theme, so the white one takes over there.
   return (
-    <Image
-      src={inverted ? "/brand/nara-wordmark-white.png" : "/brand/nara-wordmark.png"}
-      alt="Nara"
-      width={748}
-      height={251}
-      priority
-      className={`w-auto ${className}`}
-    />
+    <>
+      <Image src="/brand/nara-wordmark.png" alt="Nara" width={748} height={251} priority className={`w-auto dark:hidden ${className}`} />
+      <Image src="/brand/nara-wordmark-white.png" alt="" width={748} height={251} priority className={`hidden w-auto dark:block ${className}`} />
+    </>
   );
 }
 
@@ -43,7 +43,7 @@ export function ButtonLink({
 }: ButtonProps) {
   const variants = {
     dark: "bg-primary-500 text-white hover:bg-primary-600",
-    light: "bg-white text-navy hover:bg-surface-2 ring-1 ring-line",
+    light: "bg-card text-navy hover:bg-surface-2 ring-1 ring-line",
     brand: "bg-primary-500 text-white hover:bg-primary-600",
   };
   const sizes = {

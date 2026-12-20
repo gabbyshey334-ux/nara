@@ -34,7 +34,7 @@ function RepeatedCaptions() {
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="absolute inset-x-0 rounded-xl bg-white px-4 py-3 text-[13px] text-body shadow-[0_10px_24px_-16px_rgba(24,59,102,0.5)] ring-1 ring-line"
+          className="absolute inset-x-0 rounded-xl bg-card px-4 py-3 text-[13px] text-body shadow-[0_10px_24px_-16px_rgba(24,59,102,0.5)] ring-1 ring-line"
           style={{ top: i * 34, transform: `scale(${1 - (2 - i) * 0.04})`, opacity: 0.55 + i * 0.22 }}
         >
           <span className="mr-2 font-mono text-[10px] text-muted">{["Mon", "Wed", "Fri"][i]}</span>
@@ -71,7 +71,7 @@ export function Problem() {
             </Reveal>
             {STRUGGLES.map((s, i) => (
               <Reveal key={s.text} delay={(i % 2) * 80} className={i === STRUGGLES.length - 1 ? "sm:col-span-2" : ""}>
-                <div className="flex h-full items-start gap-4 rounded-3xl bg-white p-5 ring-1 ring-line transition-shadow hover:shadow-[0_20px_40px_-28px_rgba(24,59,102,0.45)]">
+                <div className="flex h-full items-start gap-4 rounded-3xl bg-card p-5 ring-1 ring-line transition-shadow hover:shadow-[0_20px_40px_-28px_rgba(24,59,102,0.45)]">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary-600">
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                       {s.icon}

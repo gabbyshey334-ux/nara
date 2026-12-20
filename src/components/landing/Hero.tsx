@@ -10,7 +10,7 @@ export function Hero() {
       <div className="mx-auto flex max-w-[1340px] flex-col items-center px-5 text-center sm:px-[30px]">
         <h1 className="max-w-[880px] text-[40px] leading-[1.06] font-extrabold tracking-[-1.6px] text-balance text-navy sm:text-[64px] sm:tracking-[-2.6px] lg:text-[72px]">
           Your business has a story.{" "}
-          <span className="bg-[linear-gradient(100deg,#183B66_0%,#3B82F6_60%,#4F8FF7_100%)] bg-clip-text text-transparent">Let&apos;s make people care about it.</span>
+          <span className="bg-[linear-gradient(100deg,#183B66_0%,#3B82F6_60%,#4F8FF7_100%)] dark:bg-[linear-gradient(100deg,#B9E6F8_0%,#7CB0FB_55%,#4F8FF7_100%)] bg-clip-text text-transparent">Let&apos;s make people care about it.</span>
         </h1>
         <p className="mt-6 max-w-[620px] text-[17px] leading-[1.7] text-body sm:text-lg">
           You already know what you sell. Nara helps you turn that knowledge into interesting, relatable stories and

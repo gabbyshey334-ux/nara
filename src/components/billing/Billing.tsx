@@ -90,7 +90,7 @@ export function Billing() {
       <p className="mt-3 max-w-[560px] text-base leading-relaxed text-body">One-time packs, not subscriptions. Nothing renews automatically.</p>
 
       {/* Current pack */}
-      <section className="mt-8 rounded-2xl bg-navy p-6 text-white sm:p-7">
+      <section className="mt-8 rounded-2xl bg-ink p-6 text-white sm:p-7">
         {!ent ? (
           <div className="h-16 animate-pulse rounded-xl bg-white/10" />
         ) : ent.status === "active" && ent.pack ? (
@@ -128,7 +128,7 @@ export function Billing() {
       </section>
 
       {/* Choose a pack */}
-      <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-line sm:p-7">
+      <section className="mt-6 rounded-2xl bg-card p-6 ring-1 ring-line sm:p-7">
         <h2 className="text-[20px] font-bold text-navy">{ent?.status === "active" ? "Buy another pack" : "Choose a pack"}</h2>
 
         <div role="radiogroup" aria-label="Plan" className="mt-5 grid grid-cols-2 gap-2 sm:max-w-[360px]">
@@ -139,7 +139,7 @@ export function Billing() {
               role="radio"
               aria-checked={tier === t}
               onClick={() => setTier(t)}
-              className={`h-11 rounded-xl text-[15px] font-medium capitalize ${tier === t ? "bg-navy text-white" : "bg-surface text-navy ring-1 ring-line"}`}
+              className={`h-11 rounded-xl text-[15px] font-medium capitalize ${tier === t ? "bg-ink text-white" : "bg-surface text-navy ring-1 ring-line"}`}
             >
               {t}
             </button>
@@ -190,7 +190,7 @@ export function Billing() {
             <p className="font-semibold">Test server: no real payment</p>
             <p className="mt-1">This server uses a payment simulator instead of Paystack. No money moves.</p>
             <div className="mt-3 flex gap-2">
-              <button type="button" onClick={completeTest} disabled={busy} className="h-10 rounded-lg bg-navy px-4 font-medium text-white disabled:opacity-60">
+              <button type="button" onClick={completeTest} disabled={busy} className="h-10 rounded-lg bg-ink px-4 font-medium text-white disabled:opacity-60">
                 Complete test payment
               </button>
               <button type="button" onClick={() => setSimulated(null)} className="h-10 rounded-lg px-4 font-medium text-navy ring-1 ring-line">
@@ -208,7 +208,7 @@ export function Billing() {
       </section>
 
       {/* History */}
-      <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-line sm:p-7">
+      <section className="mt-6 rounded-2xl bg-card p-6 ring-1 ring-line sm:p-7">
         <h2 className="text-[20px] font-bold text-navy">Payment history</h2>
         {payments === null ? (
           <div className="mt-4 h-12 animate-pulse rounded-lg bg-surface" />

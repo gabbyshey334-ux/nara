@@ -31,27 +31,27 @@ export function Showcase() {
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-8 sm:mt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-14">
           <Reveal>
             <div className="relative mx-auto grid max-w-[560px] grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] gap-3 rounded-[28px] bg-surface p-3 ring-1 ring-line sm:gap-4 sm:p-4">
-              <div className="relative overflow-hidden rounded-2xl bg-navy">
+              <div className="relative overflow-hidden rounded-2xl bg-ink">
                 <Image src={EX.image} alt="An Ankara outfit uploaded as the product photo" fill sizes="240px" className="object-cover" style={{ objectPosition: "50% 30%" }} />
-                <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] tracking-wide text-navy uppercase">Your upload</span>
+                <span className="absolute top-2.5 left-2.5 rounded-full bg-card/90 px-2.5 py-1 font-mono text-[10px] tracking-wide text-navy uppercase">Your upload</span>
               </div>
               <div className="flex flex-col gap-3 py-1">
                 <p className="font-mono text-[11px] tracking-wide text-muted uppercase">Platform</p>
                 <div className="flex flex-wrap gap-1.5">
                   {PLATFORM_ORDER.map((p) => (
-                    <span key={p} className={`grid size-9 place-items-center rounded-xl ${p === "instagram" ? "bg-white shadow-md ring-2 ring-primary-500" : "bg-white ring-1 ring-line"}`} title={PLATFORMS[p].name}>
+                    <span key={p} className={`grid size-9 place-items-center rounded-xl ${p === "instagram" ? "bg-card shadow-md ring-2 ring-primary-500" : "bg-card ring-1 ring-line"}`} title={PLATFORMS[p].name}>
                       <SocialIcon platform={p} size={18} />
                     </span>
                   ))}
                 </div>
-                <div className="mt-1 rounded-xl bg-white p-3.5 text-[13px] leading-relaxed text-body ring-1 ring-line">
+                <div className="mt-1 rounded-xl bg-card p-3.5 text-[13px] leading-relaxed text-body ring-1 ring-line">
                   <p className="font-semibold text-navy">{EX.after[0]}</p>
                   <p className="mt-1.5">{EX.after[1]}</p>
                   <p className="mt-2 text-primary-600">#Owambe #AnkaraStyles #LagosFashion</p>
                 </div>
                 <div className="mt-auto flex gap-2 text-[12px] font-medium" aria-hidden="true">
                   <span className="flex-1 rounded-lg bg-primary-500 py-2 text-center text-white">Approve</span>
-                  <span className="flex-1 rounded-lg bg-white py-2 text-center text-navy ring-1 ring-line">Edit</span>
+                  <span className="flex-1 rounded-lg bg-card py-2 text-center text-navy ring-1 ring-line">Edit</span>
                 </div>
               </div>
             </div>

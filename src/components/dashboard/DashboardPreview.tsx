@@ -65,8 +65,8 @@ export function ScaledFrame({ width, height, children, className = "" }: { width
 /** The real dashboard home, as a signed-in Sunrise Bakehouse would see it. */
 export function DashboardPreview() {
   return (
-    <ScaledFrame width={1280} height={820} className="overflow-hidden rounded-2xl border border-white/60 bg-white shadow-[0_40px_100px_-40px_rgba(24,59,102,0.6)]">
-      <div className="grid h-full grid-cols-[232px_1fr] bg-white text-left">
+    <ScaledFrame width={1280} height={820} className="overflow-hidden rounded-2xl border border-white/60 bg-card shadow-[0_40px_100px_-40px_rgba(24,59,102,0.6)]">
+      <div className="grid h-full grid-cols-[232px_1fr] bg-card text-left">
         <aside className="flex flex-col border-r border-line bg-surface px-4 py-5">
           <span className="px-2">
             <NaraLogo />
@@ -76,7 +76,7 @@ export function DashboardPreview() {
           </span>
           <nav className="mt-6 flex flex-col gap-1">
             {NAV.filter((n) => n.href !== "/create").map((n, i) => (
-              <span key={n.href} className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] ${i === 0 ? "bg-white font-medium text-navy shadow-[0_1px_0_var(--line)]" : "text-body"}`}>
+              <span key={n.href} className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] ${i === 0 ? "bg-card font-medium text-navy shadow-[0_1px_0_var(--line)]" : "text-body"}`}>
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className={i === 0 ? "text-primary-500" : ""}>
                   {n.svg}
                 </svg>
@@ -111,8 +111,8 @@ export function DashboardPreview() {
 /** The dashboard home as it looks on a phone: no sidebar, stats and the approval queue. */
 export function DashboardPreviewMobile() {
   return (
-    <ScaledFrame width={420} className="overflow-hidden rounded-[26px] border border-white/60 bg-white shadow-[0_30px_80px_-30px_rgba(24,59,102,0.6)]">
-      <div className="bg-white px-4 pt-4 pb-5 text-left">
+    <ScaledFrame width={420} className="overflow-hidden rounded-[26px] border border-white/60 bg-card shadow-[0_30px_80px_-30px_rgba(24,59,102,0.6)]">
+      <div className="bg-card px-4 pt-4 pb-5 text-left">
         <div className="flex items-center justify-between">
           <NaraLogo className="h-6" />
           <span className="grid size-8 place-items-center rounded-full bg-primary-50 text-[12px] font-semibold text-primary-700">AD</span>
@@ -145,7 +145,7 @@ export function SampleQuickCreate() {
 
 export function SampleApprovalQueue({ limit = 3 }: { limit?: number }) {
   const mounted = useMounted();
-  if (!mounted) return <div className="h-[300px] w-full rounded-2xl bg-white/70" />;
+  if (!mounted) return <div className="h-[300px] w-full rounded-2xl bg-card/70" />;
   return (
     <div inert className="w-full">
       <ApprovalQueue items={SAMPLE_CONTENT} businessName={SAMPLE_PROFILE.businessName} now={SAMPLE_NOW} limit={limit} onOpen={() => {}} />
@@ -172,10 +172,10 @@ export function SampleApprovalPanel({ id = "c3" }: { id?: string }) {
     retry: async () => ({ ...item, status: "published" }),
   };
 
-  if (!mounted) return <div className="h-[560px] w-full max-w-[420px] rounded-2xl bg-white/70" />;
+  if (!mounted) return <div className="h-[560px] w-full max-w-[420px] rounded-2xl bg-card/70" />;
 
   return (
-    <div className="relative flex h-[560px] w-full max-w-[420px] flex-col overflow-hidden rounded-2xl bg-white text-left shadow-[0_30px_70px_-25px_rgba(24,59,102,0.55)]">
+    <div className="relative flex h-[560px] w-full max-w-[420px] flex-col overflow-hidden rounded-2xl bg-card text-left shadow-[0_30px_70px_-25px_rgba(24,59,102,0.55)]">
       <StoryPanelHeader item={item} />
       <StoryPanelBody
         key={item.status}
@@ -200,7 +200,7 @@ export function SampleApprovalPanel({ id = "c3" }: { id?: string }) {
         </button>
       )}
       {note && (
-        <p role="status" className="pointer-events-none absolute inset-x-0 bottom-20 mx-auto w-fit animate-[toastIn_.25s_ease] rounded-xl bg-navy px-4 py-2.5 text-[13px] text-white shadow-xl">
+        <p role="status" className="pointer-events-none absolute inset-x-0 bottom-20 mx-auto w-fit animate-[toastIn_.25s_ease] rounded-xl bg-ink px-4 py-2.5 text-[13px] text-white shadow-xl">
           {note}
         </p>
       )}

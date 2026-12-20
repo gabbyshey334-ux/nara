@@ -37,7 +37,7 @@ export function VerifyPayment() {
           : { title: "Payment not completed", body: "We couldn't confirm this payment. If money left your account, it will show in Billing once Paystack confirms it.", tone: "error" };
 
   return (
-    <div className="mx-auto max-w-[560px] rounded-2xl bg-white p-8 text-center ring-1 ring-line">
+    <div className="mx-auto max-w-[560px] rounded-2xl bg-card p-8 text-center ring-1 ring-line">
       <div className={`mx-auto grid size-14 place-items-center rounded-full ${view.tone === "success" ? "bg-success-50 text-success" : view.tone === "error" ? "bg-primary-50 text-primary-700" : "bg-surface text-primary-500"}`}>
         {status === "checking" ? (
           <span className="size-6 animate-spin rounded-full border-2 border-line border-t-primary-500" aria-hidden="true" />
