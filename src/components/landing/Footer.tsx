@@ -5,11 +5,11 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      ["Examples", "#examples"],
-      ["How it works", "#how-it-works"],
-      ["Features", "#features"],
-      ["Pricing", "#pricing"],
-      ["FAQ", "#faq"],
+      ["Examples", "/#examples"],
+      ["How it works", "/#how-it-works"],
+      ["Features", "/#features"],
+      ["Pricing", "/#pricing"],
+      ["FAQ", "/#faq"],
     ],
   },
   {

@@ -101,11 +101,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const user = await getCurrentUser();
+      // Both are asked for at once: one after the other made every first load noticeably slower.
+      const [user, profile] = await Promise.all([getCurrentUser(), getProfile().catch(() => null)]);
       if (!user) return router.replace(`/login?next=${encodeURIComponent(pathname)}`);
-      if (!user.hasProfile) return router.replace("/onboarding");
-      const profile = await getProfile();
-      if (!profile) return router.replace("/onboarding");
+      if (!user.hasProfile || !profile) return router.replace("/onboarding");
       if (!cancelled) setSession({ user, profile });
     })();
     return () => {
