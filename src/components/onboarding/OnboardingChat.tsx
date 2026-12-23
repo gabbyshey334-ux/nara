@@ -7,8 +7,8 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/api/auth";
 import { EMPTY_PROFILE, type BusinessProfile } from "@/lib/api/profile";
 import { QUESTIONS, fillPrompt } from "@/lib/onboarding/questions";
-import { NaraIcon, NaraLogo } from "@/components/ui";
-import { AnswerInput, formatAnswer, type AnswerValue } from "./AnswerInput";
+import { NaraLogo } from "@/components/ui";
+import { AnswerInput, type AnswerValue } from "./AnswerInput";
 import { ProfileReview } from "./ProfileReview";
 
 const DRAFT_KEY = "nara.onboarding.draft";
@@ -28,56 +28,18 @@ function loadDraft(): Draft {
   return { profile: EMPTY_PROFILE, step: 0 };
 }
 
-function NaraAvatar() {
-  return <NaraIcon size={32} className="rounded-lg" />;
-}
-
-function NaraBubble({ children, hint }: { children: React.ReactNode; hint?: string }) {
-  return (
-    <div className="flex items-end gap-2.5">
-      <NaraAvatar />
-      <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-surface px-4 py-3 sm:max-w-[75%]">
-        <p className="text-[15px] leading-relaxed text-navy sm:text-base">{children}</p>
-        {hint && <p className="mt-1.5 text-sm leading-relaxed text-body">{hint}</p>}
-      </div>
-    </div>
-  );
-}
-
-function UserBubble({ children, muted = false }: { children: React.ReactNode; muted?: boolean }) {
-  return (
-    <div className="flex justify-end">
-      <p
-        className={`max-w-[85%] rounded-2xl rounded-br-md px-4 py-3 text-[15px] leading-relaxed whitespace-pre-line sm:max-w-[75%] sm:text-base ${
-          muted ? "bg-surface-2 text-muted italic" : "bg-ink text-white"
-        }`}
-      >
-        {children}
-      </p>
-    </div>
-  );
-}
-
-function Typing() {
-  return (
-    <div className="flex items-end gap-2.5" aria-label="Nara is typing">
-      <NaraAvatar />
-      <div className="flex gap-1 rounded-2xl rounded-bl-md bg-surface px-4 py-4">
-        {[0, 150, 300].map((d) => (
-          <span key={d} className="size-1.5 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${d}ms` }} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
+/*
+ * One question at a time: answering replaces the question with the next one,
+ * so the screen never fills up. Answers are kept, and Back brings them back.
+ */
 export function OnboardingChat() {
   use(browser("The onboarding draft is stored in localStorage."));
   const router = useRouter();
 
   const [draft, setDraft] = useState<Draft>(loadDraft);
   const [auth, setAuth] = useState<"checking" | "ok">("checking");
-  const [typing, setTyping] = useState(false);
+  // Which way the next question slides in from.
+  const [direction, setDirection] = useState<"forward" | "back">("forward");
 
   const { profile, step } = draft;
   const total = QUESTIONS.length;
@@ -97,22 +59,17 @@ export function OnboardingChat() {
     localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
   }, [draft]);
 
-  // Keep the newest message in view. Runs a frame late so the composer's
-  // autofocus (which can cancel a smooth scroll) has already happened.
+  // Each new question starts at the top of the screen.
   useEffect(() => {
-    const id = requestAnimationFrame(() =>
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }),
-    );
-    return () => cancelAnimationFrame(id);
-  }, [step, typing, auth]);
+    window.scrollTo({ top: 0 });
+  }, [step]);
 
   const setValue = (v: AnswerValue) =>
     setDraft((d) => ({ ...d, profile: { ...d.profile, [current.field]: v } as BusinessProfile }));
 
   const advance = () => {
-    setTyping(true);
+    setDirection("forward");
     setDraft((d) => ({ ...d, step: d.step + 1 }));
-    window.setTimeout(() => setTyping(false), 550);
   };
 
   const skip = () => {
@@ -120,7 +77,10 @@ export function OnboardingChat() {
     advance();
   };
 
-  const back = () => setDraft((d) => ({ ...d, step: Math.max(0, d.step - 1) }));
+  const back = () => {
+    setDirection("back");
+    setDraft((d) => ({ ...d, step: Math.max(0, d.step - 1) }));
+  };
 
   if (auth === "checking") return <OnboardingSkeleton />;
 
@@ -163,57 +123,36 @@ export function OnboardingChat() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[760px] flex-1 px-5 pt-8 pb-6">
-        <div className="flex flex-col gap-4" aria-live="polite">
-          {QUESTIONS.slice(0, step).map((q) => {
-            const v = profile[q.field] as AnswerValue;
-            const text = formatAnswer(q, v);
-            return (
-              <div key={q.field} className="flex flex-col gap-4">
-                <NaraBubble>{fillPrompt(q.prompt, profile.businessName)}</NaraBubble>
-                {text ? <UserBubble>{text}</UserBubble> : <UserBubble muted>Skipped</UserBubble>}
-              </div>
-            );
-          })}
-          {typing ? (
-            <Typing />
-          ) : (
-            <NaraBubble hint={current.hint}>{fillPrompt(current.prompt, profile.businessName)}</NaraBubble>
-          )}
-        </div>
-      </main>
-
-      <footer className="sticky bottom-0 z-20 border-t border-line bg-card/95 pb-[max(env(safe-area-inset-bottom),16px)] backdrop-blur">
-        <div className="mx-auto max-w-[760px] px-5 pt-4">
-          {!typing && (
+      <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-5 pt-10 pb-[max(env(safe-area-inset-bottom),24px)] sm:pt-16">
+        {/* The key makes each question a fresh element, so the old one leaves and the new one slides in. */}
+        <div key={step} className={direction === "forward" ? "step-in-forward" : "step-in-back"}>
+          <h1 className="text-[26px] leading-[1.2] font-bold tracking-[-0.5px] text-balance text-navy sm:text-[32px]" aria-live="polite">
+            {fillPrompt(current.prompt, profile.businessName)}
+          </h1>
+          {current.hint && <p className="mt-3 text-base leading-relaxed text-body">{current.hint}</p>}
+          <div className="mt-8">
             <AnswerInput
-              key={step}
               question={current}
               value={profile[current.field] as AnswerValue}
               onChange={setValue}
               onSubmit={advance}
               submitLabel={step === total - 1 ? "Review" : "Continue"}
             />
-          )}
-          <div className="mt-3 flex items-center justify-between text-sm">
-            <button
-              type="button"
-              onClick={back}
-              disabled={step === 0}
-              className="py-1 text-body hover:text-navy disabled:invisible"
-            >
-              ← Back
-            </button>
-            {current.optional ? (
-              <button type="button" onClick={skip} className="py-1 text-body hover:text-navy">
-                Skip this one
-              </button>
-            ) : (
-              <span className="text-muted">Your answers save as you go</span>
-            )}
           </div>
         </div>
-      </footer>
+        <div className="mt-6 flex items-center justify-between text-sm">
+          <button type="button" onClick={back} disabled={step === 0} className="py-1 text-body hover:text-navy disabled:invisible">
+            ← Back
+          </button>
+          {current.optional ? (
+            <button type="button" onClick={skip} className="py-1 text-body hover:text-navy">
+              Skip this one
+            </button>
+          ) : (
+            <span className="text-muted">Your answers save as you go</span>
+          )}
+        </div>
+      </main>
     </div>
   );
 }
@@ -222,11 +161,9 @@ export function OnboardingSkeleton() {
   return (
     <div className="flex min-h-dvh flex-col" aria-busy="true" aria-label="Loading">
       <div className="h-16 border-b border-line" />
-      <div className="mx-auto w-full max-w-[760px] space-y-4 px-5 pt-8">
-        <div className="flex items-end gap-2.5">
-          <div className="size-8 animate-pulse rounded-lg bg-surface-2" />
-          <div className="h-20 w-3/4 animate-pulse rounded-2xl bg-surface-2" />
-        </div>
+      <div className="mx-auto w-full max-w-[640px] space-y-6 px-5 pt-10 sm:pt-16">
+        <div className="h-20 w-5/6 animate-pulse rounded-2xl bg-surface-2" />
+        <div className="h-14 w-full animate-pulse rounded-2xl bg-surface-2" />
       </div>
     </div>
   );

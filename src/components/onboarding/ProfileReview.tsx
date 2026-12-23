@@ -155,7 +155,7 @@ export function ProfileReview({
           )}
           <div className="flex items-center justify-between gap-3">
             <button type="button" onClick={onBack} className="text-sm text-body hover:text-navy">
-              ← Back to chat
+              ← Back to questions
             </button>
             <button
               type="button"
