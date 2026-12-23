@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "What kinds of businesses is Nara for?",
-    a: "Product sellers and service providers alike: fashion, jewellery, food, beauty, real estate, salons, tailors, caterers, tutors and many more. If customers need to understand what you offer, Nara can help you explain it.",
+    a: "Product sellers, service providers, startup founders, FMCG brands and established organisations: fashion, jewellery, food, beauty, real estate, salons, logistics, consumer goods and many more. If people need to understand what you offer, Nara can help you explain it.",
   },
   {
     q: "Can I edit what Nara creates?",
@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "How do credits work?",
-    a: "Each pack comes with credits. A credit is used only when content is created successfully, never for a failed attempt, and publishing doesn't use credits. Your balance is always visible in your dashboard.",
+    a: "Each pack comes with credits. A credit is used only when content is created successfully, never for a failed attempt. Your balance is always visible in your dashboard.",
   },
   {
     q: "Is there a free trial?",
@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "Does Nara post without asking me?",
-    a: "Never. Nothing is shared until you approve it. Accounts connect through each platform's official sign-in, and Nara never asks for your social media passwords. Where a platform doesn't allow posting from apps, you download or share instead.",
+    a: "Never. Nothing leaves Nara until you approve it. Today you download your content and share it yourself. Publishing from Nara to connected accounts is coming soon, and it will use each platform's official sign-in, never your social media passwords.",
   },
 ];
 

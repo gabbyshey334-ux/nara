@@ -13,7 +13,7 @@ const FLOW = [
   ["Generate", "Story and caption built around your product"],
   ["Review", "Edit anything before it goes anywhere"],
   ["Approve", "Nothing is shared without your say-so"],
-  ["Publish", "To your connected account, or download and share"],
+  ["Download", "Save the visual and copy the caption, ready to share"],
 ];
 
 export function Showcase() {
@@ -73,8 +73,8 @@ export function Showcase() {
               ))}
             </ol>
             <p className="mt-5 rounded-2xl bg-surface p-4 text-[13px] leading-relaxed text-body ring-1 ring-line">
-              Accounts connect through each platform&apos;s official sign-in. Nara never asks for your social media passwords.
-              Where a platform doesn&apos;t allow posting from apps, such as WhatsApp Status, you download or share instead.
+              Today you download your content and share it yourself, which is also how WhatsApp Status works. Publishing
+              from Nara to connected accounts is coming soon, through each platform&apos;s official sign-in and never your password.
             </p>
           </Reveal>
         </div>

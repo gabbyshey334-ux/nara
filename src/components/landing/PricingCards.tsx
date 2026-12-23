@@ -5,8 +5,9 @@ import { DURATIONS, formatDuration, formatNaira, type Pack, type Tier } from "@/
 import { ButtonLink, Check } from "@/components/ui";
 
 /*
- * Plan copy. Basic lists what Basic includes; Pro lists only what's planned and
- * marks it as rolling out (brief: no Pro claims until the features are built).
+ * Plan copy. Basic lists what Basic includes. Pro's credit allowance is not
+ * approved yet (revision brief section 8), so Pro shows no credit figure and
+ * cannot be bought from here until `pack.credits` is set.
  */
 const TIER_COPY: Record<Tier, { name: string; blurb: string; features: string[]; soon?: string[] }> = {
   basic: {
@@ -24,15 +25,12 @@ const TIER_COPY: Record<Tier, { name: string; blurb: string; features: string[];
   },
   pro: {
     name: "Pro",
-    blurb: "For businesses that post often and want to publish straight from Nara.",
+    blurb: "For businesses that post often and need more from every pack.",
     features: ["Everything in Basic"],
     soon: ["Publish to connected accounts", "Scheduling where platforms allow"],
   },
 };
 
-function creditLine(pack: Pack) {
-  return pack.credits === null ? "Credit allowance confirmed at launch" : `${pack.credits} credits`;
-}
 
 export function PricingCards({ packs }: { packs: Pack[] }) {
   const [days, setDays] = useState<number>(30);
@@ -94,10 +92,10 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
               <div className="flex flex-1 flex-col px-1 pt-6">
                 <p className={`text-sm ${pro ? "text-white/80" : "text-body"}`}>What&apos;s included:</p>
                 <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                  {pack && (
+                  {pack && pack.credits !== null && (
                     <li className="flex items-start gap-2 text-[15px] font-medium sm:col-span-2">
                       <Check className={pro ? "mt-0.5 text-white" : "mt-0.5 text-primary-500"} />
-                      {creditLine(pack)}
+                      {pack.credits} credits
                     </li>
                   )}
                   {copy.features.map((f) => (
@@ -108,17 +106,31 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
                   ))}
                   {copy.soon?.map((f) => (
                     <li key={f} className="flex flex-wrap items-center gap-2 text-[15px] sm:col-span-2">
-                      <span className="rounded-full bg-white/20 px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase">Rolling out</span>
+                      <span className="rounded-full bg-white/20 px-2 py-0.5 font-mono text-[10px] tracking-wide uppercase">Coming soon</span>
                       {f}
                     </li>
                   ))}
                 </ul>
-                <ButtonLink
-                  href={pack ? `/signup?pack=${pack.id}` : "/signup"}
-                  className="mt-8 w-full"
-                >
-                  Choose {copy.name} · {formatDuration(days)}
-                </ButtonLink>
+                <dl className={`mt-6 space-y-2 border-t pt-5 text-[14px] ${pro ? "border-white/20" : "border-line"}`}>
+                  {[
+                    ["When credits run out", "Buy a new pack to keep creating"],
+                    ["Renewal", "Does not renew automatically"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
+                      <dt className={pro ? "text-white/75" : "text-body"}>{k}</dt>
+                      <dd className="font-medium">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {pack && pack.credits !== null ? (
+                  <ButtonLink href={`/signup?pack=${pack.id}`} className="mt-8 w-full">
+                    Choose {copy.name} · {formatDuration(days)}
+                  </ButtonLink>
+                ) : (
+                  <p className={`mt-8 rounded-xl px-4 py-3 text-center text-[14px] font-medium ${pro ? "bg-white/15" : "bg-card ring-1 ring-line"}`}>
+                    {copy.name} is not open for purchase yet
+                  </p>
+                )}
               </div>
             </article>
           );
@@ -126,7 +138,7 @@ export function PricingCards({ packs }: { packs: Pack[] }) {
       </div>
 
       <p className="mx-auto mt-6 max-w-[680px] text-center text-sm leading-relaxed text-body">
-        A credit is used only when content is created successfully. Failed attempts and publishing never use credits.
+        A credit is used only when content is created successfully. Failed attempts never use credits.
       </p>
     </div>
   );

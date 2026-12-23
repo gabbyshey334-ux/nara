@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container, NaraLogo } from "@/components/ui";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -42,6 +43,12 @@ export function Footer() {
             <NaraLogo />
             <p className="mt-4 text-base leading-relaxed text-body">
               Nara helps businesses turn what they know into stories and visuals that make customers care. Where narratives flow.
+            </p>
+            <p className="mt-4 text-body">
+              Contact:{" "}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-navy hover:underline">
+                {SUPPORT_EMAIL}
+              </a>
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:gap-16">

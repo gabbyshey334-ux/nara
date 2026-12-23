@@ -1,6 +1,5 @@
 /*
- * Public facts about the live site. Both come from the environment so nothing
- * made-up ever ships: set them in the hosting dashboard before launch.
+ * Public facts about the live site. The environment can override both.
  */
 
 /** Full address of the live site, e.g. https://nara.ng (no trailing slash). */
@@ -9,8 +8,8 @@ export const SITE_URL = (
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
 ).replace(/\/$/, "");
 
-/** Support address shown on the legal and error pages. Hidden until it is set. */
-export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
+/** Contact address shown in the footer and on the legal pages (revision brief section 16). */
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "narawebsite01@gmail.com";
 
 export const SITE_NAME = "Nara";
 export const SITE_TAGLINE = "Business storytelling, where narratives flow";

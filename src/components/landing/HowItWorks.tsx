@@ -14,8 +14,8 @@ const STEPS = [
   { title: "Tell Nara about your business", body: "A short chat. Nara keeps what you sell, who buys it and how you like to sound.", ms: 3000 },
   { title: "Choose what you want to communicate", body: "Pick a product or service, what you want to say and where it's going.", ms: 2800 },
   { title: "Nara develops your story", body: "An opening worth stopping for, a clear idea and a natural next step.", ms: 4200 },
-  { title: "Review and refine", body: "Edit anything, or tap a quick note like \u201cmake it more Nigerian\u201d.", ms: 3000 },
-  { title: "Create visuals and prepare to share", body: "A matching visual with your logo, ready to share or post.", ms: 3200 },
+  { title: "Review, edit and refine your content", body: "Edit anything, or tap a quick note like \u201cmake it more Nigerian\u201d.", ms: 3000 },
+  { title: "Download your content or publish through supported connected accounts", body: "Download the visual and copy the caption today. Publishing from Nara to connected accounts is coming soon.", ms: 3200 },
 ];
 
 const TICK = 50;
@@ -57,15 +57,18 @@ function MemoryStage({ t }: { t: number }) {
     ["What's different", "Soft for days, never dry the next morning"],
     ["Voice", "Warm, playful, very Lagos"],
   ];
+  // One rule decides both what is shown and what is counted, so they can never disagree.
+  const saved = (i: number) => t > i * 450 + 200;
+  const count = rows.filter((_, i) => saved(i)).length;
   return (
     <div>
       <div className="flex items-center justify-between">
         <Label>Brand memory</Label>
-        <span className="font-mono text-[11px] text-success">{Math.min(rows.length, Math.floor(t / 450))} of {rows.length} saved</span>
+        <span className="font-mono text-[11px] text-success">{count} of {rows.length} saved</span>
       </div>
       <dl className="mt-4 space-y-2.5">
         {rows.map(([k, v], i) => {
-          const on = t > i * 450 + 200;
+          const on = saved(i);
           return (
             <div key={k} className={`grid grid-cols-[110px_1fr] items-center gap-3 rounded-xl px-3.5 py-3 transition-all duration-500 ${on ? "translate-y-0 bg-surface opacity-100" : "translate-y-2 opacity-0"}`}>
               <dt className="text-[12px] text-muted">{k}</dt>
@@ -205,12 +208,10 @@ function ShareStage({ t }: { t: number }) {
         </p>
       </div>
       <div className={`space-y-2.5 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-30"}`}>
-        <p className="text-[14px] font-semibold text-navy">Ready to share</p>
-        <p className="text-[13px] leading-relaxed text-body">WhatsApp Status doesn&apos;t allow posting from apps, so Nara gets it ready for you to share.</p>
-        <span className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-[14px] font-medium text-white">
-          <SocialIcon platform="whatsapp" size={16} variant="mono" /> Share to WhatsApp
-        </span>
-        <span className="flex h-11 items-center justify-center rounded-xl text-[14px] font-medium text-navy ring-1 ring-line">Download</span>
+        <p className="text-[14px] font-semibold text-navy">Ready to download</p>
+        <p className="text-[13px] leading-relaxed text-body">WhatsApp Status doesn&apos;t allow posting from apps, so you download the visual and share it yourself.</p>
+        <span className="flex h-11 items-center justify-center rounded-xl bg-primary-500 text-[14px] font-medium text-white">Download</span>
+        <span className="flex h-11 items-center justify-center rounded-xl text-[14px] font-medium text-navy ring-1 ring-line">Copy caption</span>
       </div>
     </div>
   );
