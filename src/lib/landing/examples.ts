@@ -4,7 +4,7 @@ import type { PlatformId } from "@/components/icons/social";
  * The three before/after demonstrations from the founder's brief (section 5).
  * Before/after wording is the founder's own; keep it word for word.
  * These are short demonstrations, not full generated outputs.
- * Photos: public/examples (stand-ins until real business photos arrive).
+ * Photos: public/examples (supplied by the founder, 24 Dec 2026).
  */
 export type Example = {
   id: "jewellery" | "ankara" | "bread";
@@ -26,8 +26,8 @@ export const EXAMPLES: Example[] = [
     business: "Ìlẹ̀kẹ̀ Jewels",
     kind: "Jewellery business",
     platform: "instagram",
-    image: "/examples/jewellery.webp",
-    focus: "50% 35%",
+    image: "/examples/coral-beads.webp",
+    focus: "50% 50%",
     approach: "Speaks to how the piece makes you feel, not just what it is.",
     before: "New jewellery collections available! We sell beautiful necklaces, bracelets and earrings. Send us a DM to order.",
     after: [
@@ -41,8 +41,8 @@ export const EXAMPLES: Example[] = [
     business: "Owambe Threads",
     kind: "Ankara fashion business",
     platform: "facebook",
-    image: "/examples/ankara.webp",
-    focus: "50% 25%",
+    image: "/examples/ankara-dresses.webp",
+    focus: "50% 40%",
     approach: "Opens with a moment every guest at an owambe will recognise.",
     before: "Beautiful Ankara outfits available! Different designs and sizes. Affordable prices. DM to order.",
     after: [
@@ -57,7 +57,7 @@ export const EXAMPLES: Example[] = [
     business: "Iya Bisi's Agege Bread",
     kind: "Agege bread business",
     platform: "whatsapp",
-    image: "/examples/bread.webp",
+    image: "/examples/bread-loaf.webp",
     focus: "50% 50%",
     approach: "Uses a little humour about a habit everyone shares at breakfast.",
     before: "Fresh Agege bread available! Soft, delicious and freshly baked. Order now.",

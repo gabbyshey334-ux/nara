@@ -32,7 +32,7 @@ export function Showcase() {
           <Reveal>
             <div className="relative mx-auto grid max-w-[560px] grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] gap-3 rounded-[28px] bg-surface p-3 ring-1 ring-line sm:gap-4 sm:p-4">
               <div className="relative overflow-hidden rounded-2xl bg-ink">
-                <Image src={EX.image} alt="An Ankara outfit uploaded as the product photo" fill sizes="240px" className="object-cover" style={{ objectPosition: "50% 30%" }} />
+                <Image src={EX.image} alt="Ankara outfits uploaded as the product photo" fill sizes="240px" className="object-cover" style={{ objectPosition: "50% 30%" }} />
                 <span className="absolute top-2.5 left-2.5 rounded-full bg-card/90 px-2.5 py-1 font-mono text-[10px] tracking-wide text-navy uppercase">Your upload</span>
               </div>
               <div className="flex flex-col gap-3 py-1">

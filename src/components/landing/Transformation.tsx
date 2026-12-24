@@ -42,7 +42,7 @@ function Photo({ ex, className = "" }: { ex: Example; className?: string }) {
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-ink ${className}`}>
       <Image src={ex.image} alt={`${ex.kind}: example product photo`} fill sizes="(max-width: 1024px) 100vw, 340px" className="object-cover" style={{ objectPosition: ex.focus }} />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent via-70% to-black/55" />
       <div className="absolute inset-x-3 top-3 flex items-center gap-2 text-white">
         <span className="grid size-8 place-items-center rounded-full bg-card text-[11px] font-bold text-navy">{initials(ex.business)}</span>
         <span className="truncate text-[13px] font-medium drop-shadow">{ex.business}</span>
