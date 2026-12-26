@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Dark theme: <html class="dark">, set before paint by the script in app/layout.tsx. */
+/* Nara has one look: dark. <html class="dark"> is set in app/layout.tsx. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
@@ -221,3 +221,45 @@ details > summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .step-in-forward, .step-in-back { animation: none; }
 }
+
+/* Hero: the headline rises line by line, then the copy, buttons and devices follow. One sequence, on load only. */
+@keyframes hero-line {
+  from { opacity: 0; transform: translateY(0.5em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-device {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.hero-line { animation: hero-line 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-rise { animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-device { animation: hero-device 1100ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Cards lift slightly under the pointer. Only on devices that hover. */
+@media (hover: hover) {
+  .lift { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease; }
+  .lift:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(59, 130, 246, 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line, .hero-rise, .hero-device { animation: none; }
+  .lift, .lift:hover { transition: none; transform: none; }
+}
+
+/* Rotating words: six words share one slot, each visible for 2.4s of a 14.4s loop. */
+.rotator { position: relative; display: inline-grid; font-weight: 600; text-align: left; }
+.rotator > span { grid-area: 1 / 1; opacity: 0; white-space: nowrap; animation: rotate-word 14.4s infinite both; }
+@keyframes rotate-word {
+  0% { opacity: 0; transform: translateY(0.6em); }
+  2.5%, 14% { opacity: 1; transform: none; }
+  16.6%, 100% { opacity: 0; transform: translateY(-0.6em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotator > span { animation: none; }
+  .rotator > span:first-child { opacity: 1; }
+}
+

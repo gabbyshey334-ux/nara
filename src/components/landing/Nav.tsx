@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ThemeToggle } from "@/components/theme/ThemeControls";
 import { ButtonLink, NaraLogo } from "@/components/ui";
 
 const LINKS = [
@@ -51,7 +50,6 @@ export function Nav() {
         </ul>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          <ThemeToggle />
           <Link
             href="/login"
             className={"text-base whitespace-nowrap text-navy"}

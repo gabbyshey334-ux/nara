@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-import { THEME_SCRIPT } from "@/lib/theme";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -15,10 +14,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a111d" },
-  ],
+  themeColor: "#0a111d",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -46,13 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
-      suppressHydrationWarning
+      className={`dark ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <head>
-        {/* Applies the saved light/dark choice before the first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

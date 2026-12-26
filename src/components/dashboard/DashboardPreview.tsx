@@ -63,9 +63,9 @@ export function ScaledFrame({ width, height, children, className = "" }: { width
 }
 
 /** The real dashboard home, as a signed-in Sunrise Bakehouse would see it. */
-export function DashboardPreview() {
+export function DashboardPreview({ frameClassName = "overflow-hidden rounded-2xl border border-white/60 bg-card shadow-[0_40px_100px_-40px_rgba(24,59,102,0.6)]" }: { frameClassName?: string }) {
   return (
-    <ScaledFrame width={1280} height={820} className="overflow-hidden rounded-2xl border border-white/60 bg-card shadow-[0_40px_100px_-40px_rgba(24,59,102,0.6)]">
+    <ScaledFrame width={1280} height={820} className={frameClassName}>
       <div className="grid h-full grid-cols-[232px_1fr] bg-card text-left">
         <aside className="flex flex-col border-r border-line bg-surface px-4 py-5">
           <span className="px-2">
@@ -109,10 +109,10 @@ export function DashboardPreview() {
 }
 
 /** The dashboard home as it looks on a phone: no sidebar, stats and the approval queue. */
-export function DashboardPreviewMobile() {
+export function DashboardPreviewMobile({ height, frameClassName = "overflow-hidden rounded-[26px] border border-white/60 bg-card shadow-[0_30px_80px_-30px_rgba(24,59,102,0.6)]" }: { height?: number; frameClassName?: string }) {
   return (
-    <ScaledFrame width={420} className="overflow-hidden rounded-[26px] border border-white/60 bg-card shadow-[0_30px_80px_-30px_rgba(24,59,102,0.6)]">
-      <div className="bg-card px-4 pt-4 pb-5 text-left">
+    <ScaledFrame width={420} height={height} className={frameClassName}>
+      <div className={`bg-card px-4 pb-5 text-left ${height ? "h-full pt-12" : "pt-4"}`}>
         <div className="flex items-center justify-between">
           <NaraLogo className="h-6" />
           <span className="grid size-8 place-items-center rounded-full bg-primary-50 text-[12px] font-semibold text-primary-700">AD</span>

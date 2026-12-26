@@ -85,7 +85,7 @@ export function Businesses() {
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-6">
           {GROUPS.map((g, gi) => (
             <Reveal key={g.title} delay={gi * 80} className={gi < 3 ? "lg:col-span-2" : "lg:col-span-3"}>
-              <article className="relative h-full overflow-hidden rounded-[24px] bg-surface p-6 ring-1 ring-line sm:p-7">
+              <article className="lift relative h-full overflow-hidden rounded-[24px] bg-surface p-6 ring-1 ring-line sm:p-7">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full opacity-60 blur-3xl"

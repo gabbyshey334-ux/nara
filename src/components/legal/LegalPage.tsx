@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/landing/Footer";
-import { ThemeToggle } from "@/components/theme/ThemeControls";
 import { Container, NaraLogo } from "@/components/ui";
 import { SUPPORT_EMAIL } from "@/lib/site";
 
@@ -15,7 +14,6 @@ export function LegalPage({ title, updated, intro, children }: { title: string; 
             <NaraLogo />
           </Link>
           <div className="flex items-center gap-3">
-            <ThemeToggle />
             <Link href="/" className="text-[15px] font-medium text-body hover:text-navy">
               Back to home
             </Link>

@@ -15,6 +15,7 @@ import {
 } from "@/lib/api/content";
 import { daysLeft, getEntitlement, type Entitlement } from "@/lib/api/entitlement";
 import { DEMO_STATES, getDemoState, setDemoState, type DemoState } from "@/lib/api/mockDemo";
+import { StreakCard } from "@/components/streak/StreakCard";
 import { StoryDrawer } from "./StoryDrawer";
 import {
   ActivityChart,
@@ -228,6 +229,7 @@ export function Dashboard() {
           }
         />
         <div className="flex flex-col gap-4">
+          <StreakCard userId={user.id} content={content} now={now} />
           <QuickCreate profile={profile} canCreate={canCreate} />
           <ChannelsCard connections={connections} items={content} profilePlatforms={profile.platforms} tier={e.pack?.tier ?? null} />
         </div>

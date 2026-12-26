@@ -15,7 +15,7 @@ export function FlowBackground({ className = "", threads = true }: { className?:
           </linearGradient>
           <linearGradient id="flow-b" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#B9E6F8" stopOpacity="0" />
-            <stop offset=".35" stopColor="#B9E6F8" stopOpacity=".9" />
+            <stop offset=".35" stopColor="#B9E6F8" stopOpacity=".3" />
             <stop offset=".75" stopColor="#3B82F6" stopOpacity=".45" />
             <stop offset="1" stopColor="#3B82F6" stopOpacity="0" />
           </linearGradient>
@@ -49,7 +49,7 @@ export function FlowBackground({ className = "", threads = true }: { className?:
         )}
       </svg>
       {/* Fade into the page below. */}
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-white" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-surface" />
     </div>
   );
 }

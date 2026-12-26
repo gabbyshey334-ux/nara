@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { getCurrentUser, type User } from "@/lib/api/auth";
 import { getProfile, type BusinessProfile } from "@/lib/api/profile";
-import { ThemeToggle } from "@/components/theme/ThemeControls";
 import { NaraLogo } from "@/components/ui";
 
 type Session = {
@@ -53,6 +52,12 @@ export const NAV = [
         <path {...icon} d="M12 8v4l3 2" />
       </>
     ),
+  },
+  {
+    href: "/streak",
+    label: "Streak",
+    long: "Posting streak",
+    svg: <path {...icon} d="M12 3c.6 3 2.100 4.300 3.400 5.800C16.700 10.300 17.500 11.800 17.500 14a5.500 5.500 0 0 1-11 0c0-1.600.6-2.900 1.500-4 .3 1.200.900 2 1.800 2.500C9.500 9 10.300 5.700 12 3Z" />,
   },
   {
     href: "/profile",
@@ -131,7 +136,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link href="/dashboard" aria-label="Nara dashboard" className="px-2">
               <NaraLogo />
             </Link>
-            <ThemeToggle />
           </div>
           <Link
             href="/create"
@@ -176,7 +180,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               <NaraLogo />
             </Link>
             <span className="flex items-center gap-1">
-              <ThemeToggle />
               <Link href="/settings" aria-label="Account settings">
                 <Initials name={session.user.name} />
               </Link>
@@ -188,7 +191,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {/* Mobile bottom tabs */}
           <nav
             aria-label="Main"
-            className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+            className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
           >
             {NAV.map((n) => {
               const on = active(n.href);

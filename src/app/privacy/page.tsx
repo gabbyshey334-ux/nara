@@ -88,8 +88,8 @@ export default function PrivacyPage() {
 
       <LegalSection title="Cookies and storage on your device">
         <p>
-          Nara uses one essential cookie to keep you signed in. It also saves a few preferences on your device, such as your light or dark
-          theme. Nara does not use advertising cookies.
+          Nara uses one essential cookie to keep you signed in. It also saves a few preferences on your device, such as your
+          notification choices. Nara does not use advertising cookies.
         </p>
       </LegalSection>
 
