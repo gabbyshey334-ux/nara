@@ -131,7 +131,7 @@ export function StatTiles({
         {e.pack ? (
           <>
             <p className="mt-3 text-[19px] leading-tight font-medium text-navy capitalize">
-              {e.pack.tier} · {formatDuration(e.pack.durationDays)}
+              {e.pack.trial ? "Free trial" : e.pack.tier} · {formatDuration(e.pack.durationDays)}
             </p>
             <p className="mt-1 text-[12px] text-muted">{expired ? "Renew to keep creating" : `${left} day${left === 1 ? "" : "s"} left`}</p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">

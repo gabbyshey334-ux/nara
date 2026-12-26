@@ -98,7 +98,7 @@ export function Billing() {
             <div>
               <p className="text-[13px] text-white/60">Current pack</p>
               <p className="mt-1 text-[20px] font-bold capitalize">
-                {ent.pack.tier} · {formatDuration(ent.pack.durationDays)}
+                {ent.pack.trial ? "Free trial" : ent.pack.tier} · {formatDuration(ent.pack.durationDays)}
               </p>
               <p className="text-[13px] text-white/70">
                 {daysLeft(ent.pack.expiresAt, now)} days left · ends{" "}

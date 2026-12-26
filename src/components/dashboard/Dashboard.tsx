@@ -16,7 +16,9 @@ import {
 import { daysLeft, getEntitlement, type Entitlement } from "@/lib/api/entitlement";
 import { DEMO_STATES, getDemoState, setDemoState, type DemoState } from "@/lib/api/mockDemo";
 import { StreakCard } from "@/components/streak/StreakCard";
+import { getTrial, type Trial } from "@/lib/api/trial";
 import { StoryDrawer } from "./StoryDrawer";
+import { TrialCard } from "./TrialCard";
 import {
   ActivityChart,
   ApprovalQueue,
@@ -32,6 +34,7 @@ import {
 
 type Loaded = {
   entitlement: Entitlement;
+  trial: Trial;
   content: ContentItem[];
   activity: ActivityDay[];
   connections: Connection[];
@@ -52,9 +55,15 @@ function nextActions(
   hasObjections: boolean,
   now: number,
   open: (c: ContentItem) => void,
+  trial: Trial,
 ): Action[] {
   const actions: Action[] = [];
-  if (e.status === "none") {
+  if (e.status === "none" && trial.state !== "used") {
+    // The trial card above the tiles already covers this.
+  } else if (e.pack?.trial) {
+    const d = daysLeft(e.pack.expiresAt, now);
+    if (d <= 3) actions.push({ title: `Free trial ends in ${d} day${d === 1 ? "" : "s"}`, body: "Choose a pack to keep creating without a break.", href: "/billing", cta: "See packs", tone: "warn" });
+  } else if (e.status === "none") {
     actions.push({ title: "Choose a pack", body: "Pick how long you want Nara. Basic or Pro, paid once.", href: "/billing", cta: "See packs" });
   } else if (e.status === "expired") {
     actions.push({ title: "Your pack has ended", body: "Your stories are saved. Renew to keep creating.", href: "/billing", cta: "Renew", tone: "danger" });
@@ -91,8 +100,9 @@ export function Dashboard() {
     let cancelled = false;
     (async () => {
       try {
-        const [entitlement, content, activity, connections] = await Promise.all([
+        const [entitlement, trial, content, activity, connections] = await Promise.all([
           getEntitlement(),
+          getTrial(),
           listContent({ limit: 50 }),
           getActivity(14),
           getConnections(),
@@ -100,6 +110,7 @@ export function Dashboard() {
         if (cancelled) return;
         setData({
           entitlement,
+          trial,
           content,
           activity,
           connections,
@@ -149,7 +160,7 @@ export function Dashboard() {
 
   const { entitlement: e, content, activity, connections, now } = data;
   const canCreate = e.status === "active" && e.units.remaining !== 0;
-  const actions = nextActions(e, content, profile.objections.trim().length > 0, now, open);
+  const actions = nextActions(e, content, profile.objections.trim().length > 0, now, open, data.trial);
   const openItem = content.find((c) => c.id === openId) ?? null;
   const firstWaiting = content.find((c) => c.status === "ready_for_approval");
 
@@ -189,11 +200,19 @@ export function Dashboard() {
             </>
           ) : e.status === "active" ? (
             "Get more stories"
+          ) : data.trial.state === "available" || data.trial.state === "pending" ? (
+            "See packs"
           ) : (
             "Choose a pack"
           )}
         </Link>
       </div>
+
+      {e.status !== "active" && !(e.status === "expired" && data.trial.state !== "used") && (
+        <div className="mt-7">
+          <TrialCard trial={data.trial} onStarted={reload} />
+        </div>
+      )}
 
       <div className="mt-7">
         <StatTiles entitlement={e} content={content} activity={activity} now={now} onReview={firstWaiting ? () => open(firstWaiting) : undefined} />

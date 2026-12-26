@@ -4,7 +4,8 @@
  */
 import { MOCK_MODE, apiFetch, mockDelay } from "./client";
 import { getDemoState } from "./mockDemo";
-import { fetchPacks, type Tier } from "./packs";
+import { fetchPacks, TRIAL, type Tier } from "./packs";
+import { mockTrialStart } from "./trial";
 
 export type Entitlement = {
   status: "none" | "active" | "expired";
@@ -14,6 +15,8 @@ export type Entitlement = {
     durationDays: number;
     startedAt: string; // ISO
     expiresAt: string; // ISO
+    /** True when this is the free trial rather than a paid pack. */
+    trial?: boolean;
   } | null;
   /**
    * Content units. `total` is null until pack contents are confirmed
@@ -48,6 +51,14 @@ function mockEntitlement(): Entitlement {
   const state = getDemoState();
   const now = Date.now();
   if (state === "none") {
+    const started = mockTrialStart();
+    if (started) {
+      const end = started + TRIAL.days * DAY;
+      const pack = { id: "trial", tier: "basic" as const, durationDays: TRIAL.days, startedAt: new Date(started).toISOString(), expiresAt: new Date(end).toISOString(), trial: true };
+      return end > now
+        ? { status: "active", pack, units: { total: TRIAL.credits, used: 0, remaining: TRIAL.credits } }
+        : { status: "expired", pack: null, units: { total: null, used: 0, remaining: 0 } };
+    }
     return { status: "none", pack: null, units: { total: null, used: 0, remaining: null } };
   }
   const daysLeft = state === "expiring" ? 2 : state === "expired" ? -3 : 19;
@@ -89,6 +100,7 @@ export async function getEntitlement(): Promise<Entitlement> {
     status: "active",
     pack: {
       id: pack?.code ?? main.packId,
+      trial: /trial/i.test(pack?.code ?? ""),
       tier: pack?.tier ?? "basic",
       durationDays: pack?.durationDays ?? Math.round((Date.parse(toIso(main.expiresAt)) - Date.parse(toIso(main.activatedAt))) / DAY),
       startedAt: toIso(main.activatedAt),
