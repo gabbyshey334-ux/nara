@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { ButtonLink, NaraLogo } from "@/components/ui";
 
 const LINKS = [
-  { href: "#examples", label: "Examples" },
-  { href: "#how-it-works", label: "How it works" },
   { href: "#features", label: "Features" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#examples", label: "Examples" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -54,10 +54,10 @@ export function Nav() {
             href="/login"
             className={"text-base whitespace-nowrap text-navy"}
           >
-            Log in
+            Sign In
           </Link>
           <span className="hidden md:block">
-            <ButtonLink href="/signup">Create with Nara</ButtonLink>
+            <ButtonLink href="/signup">Get Started</ButtonLink>
           </span>
           <button
             type="button"
@@ -77,8 +77,11 @@ export function Nav() {
         </div>
       </nav>
 
-      {open && (
-        <div className="border-t border-line bg-card px-5 pb-6 md:hidden">
+      <div
+        inert={!open}
+        className={`grid overflow-hidden bg-card transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none md:hidden ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+      >
+        <div className="min-h-0 border-t border-line px-5">
           <ul className="flex flex-col py-2">
             {LINKS.map((l) => (
               <li key={l.href}>
@@ -92,11 +95,11 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <ButtonLink href="/signup" className="w-full">
-            Create with Nara
+          <ButtonLink href="/signup" className="mb-6 w-full">
+            Get Started
           </ButtonLink>
         </div>
-      )}
+      </div>
     </header>
   );
 }

@@ -1,6 +1,9 @@
 import { Nav } from "@/components/landing/Nav";
 import { Hero } from "@/components/landing/Hero";
 import { Problem } from "@/components/landing/Problem";
+import { Solution } from "@/components/landing/Solution";
+import { FeatureCreate } from "@/components/landing/FeatureCreate";
+import { FeatureHistory } from "@/components/landing/FeatureHistory";
 import { Transformation } from "@/components/landing/Transformation";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { BrandMemory } from "@/components/landing/BrandMemory";
@@ -21,12 +24,15 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Problem />
-        <Transformation />
+        <Solution />
         <HowItWorks />
+        <FeatureCreate />
         <BrandMemory />
-        <ContentTypes />
         <ContentRescue />
         <Showcase />
+        <FeatureHistory />
+        <Transformation />
+        <ContentTypes />
         <Businesses />
         <WhyNara />
         <Pricing />

@@ -64,7 +64,7 @@ function MemoryStage({ t }: { t: number }) {
     <div>
       <div className="flex items-center justify-between">
         <Label>Brand memory</Label>
-        <span className="font-mono text-[11px] text-success">{count} of {rows.length} saved</span>
+        <span className="font-mono text-[11px] text-success">{count === 0 ? "Saving…" : `${count} of ${rows.length} saved`}</span>
       </div>
       <dl className="mt-4 space-y-2.5">
         {rows.map(([k, v], i) => {

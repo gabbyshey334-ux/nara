@@ -12,14 +12,14 @@ export function FinalCTA() {
             Your next post could say more.
           </h2>
           <p className="mt-5 max-w-[480px] text-[17px] leading-relaxed text-white/80 sm:text-lg">
-            Your business has stories worth telling. Let Nara help you tell them.
+            Tell Nara about your business once, and create your first story today.
           </p>
           <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
             <ButtonLink href="/signup" variant="brand">
-              Create with Nara
+              Get Started
             </ButtonLink>
-            <ButtonLink href="#examples" variant="light">
-              See what Nara can do
+            <ButtonLink href="#how-it-works" variant="light">
+              See How It Works
             </ButtonLink>
           </div>
           <p className="mt-12 font-mono text-[12px] tracking-[0.2em] text-accent uppercase">Where narratives flow</p>

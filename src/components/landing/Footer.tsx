@@ -6,9 +6,9 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
-      ["Examples", "/#examples"],
-      ["How it works", "/#how-it-works"],
       ["Features", "/#features"],
+      ["How It Works", "/#how-it-works"],
+      ["Examples", "/#examples"],
       ["Pricing", "/#pricing"],
       ["FAQ", "/#faq"],
     ],
@@ -16,8 +16,8 @@ const COLUMNS = [
   {
     title: "Account",
     links: [
-      ["Log in", "/login"],
-      ["Create with Nara", "/signup"],
+      ["Sign In", "/login"],
+      ["Get Started", "/signup"],
     ],
   },
   {

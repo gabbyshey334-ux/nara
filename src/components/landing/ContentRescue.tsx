@@ -1,4 +1,4 @@
-import { Container, Eyebrow } from "@/components/ui";
+import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 
 /* Brief section 10: the Content Rescue actions. */
@@ -43,6 +43,9 @@ export function ContentRescue() {
                 </li>
               ))}
             </ul>
+            <ButtonLink href="/signup" className="mt-8">
+              Rescue a caption
+            </ButtonLink>
           </Reveal>
 
           <Reveal delay={120}>

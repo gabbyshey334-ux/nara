@@ -1,4 +1,4 @@
-import { Check, Container, Eyebrow } from "@/components/ui";
+import { ButtonLink, Check, Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { FlowBackground } from "./FlowBackground";
 
@@ -16,7 +16,7 @@ const MEMORY = [
 
 export function BrandMemory() {
   return (
-    <section id="features" aria-labelledby="memory-title" className="relative isolate scroll-mt-24 overflow-hidden bg-ink py-[90px] text-white sm:py-[130px]">
+    <section aria-labelledby="memory-title" className="relative isolate overflow-hidden bg-ink py-[90px] text-white sm:py-[130px]">
       <FlowBackground className="-z-10 opacity-40 [&>div:last-child]:hidden" threads={false} />
       <Container>
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
@@ -37,6 +37,9 @@ export function BrandMemory() {
                 </li>
               ))}
             </ul>
+            <ButtonLink href="/signup" variant="light" className="mt-8">
+              Set up your Brand Memory
+            </ButtonLink>
           </Reveal>
 
           <Reveal delay={120}>

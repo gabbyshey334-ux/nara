@@ -1,10 +1,13 @@
 import Image from "next/image";
-import { PLATFORMS, PLATFORM_ORDER, SocialIcon } from "@/components/icons/social";
+import { PLATFORMS, SocialIcon, type PlatformId } from "@/components/icons/social";
 import { example } from "@/lib/landing/examples";
-import { Container, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 
 const EX = example("ankara");
+
+/* The three platforms Nara supports for now. */
+const SHOWN: PlatformId[] = ["instagram", "facebook", "whatsapp"];
 
 /* Brief section 10: the Nara Showcase flow. */
 const FLOW = [
@@ -38,7 +41,7 @@ export function Showcase() {
               <div className="flex flex-col gap-3 py-1">
                 <p className="font-mono text-[11px] tracking-wide text-muted uppercase">Platform</p>
                 <div className="flex flex-wrap gap-1.5">
-                  {PLATFORM_ORDER.map((p) => (
+                  {SHOWN.map((p) => (
                     <span key={p} className={`grid size-9 place-items-center rounded-xl ${p === "instagram" ? "bg-card shadow-md ring-2 ring-primary-500" : "bg-card ring-1 ring-line"}`} title={PLATFORMS[p].name}>
                       <SocialIcon platform={p} size={18} />
                     </span>
@@ -76,6 +79,9 @@ export function Showcase() {
               Today you download your content and share it yourself, which is also how WhatsApp Status works. Publishing
               from Nara to connected accounts is coming soon, through each platform&apos;s official sign-in and never your password.
             </p>
+            <ButtonLink href="/signup" className="mt-6">
+              Showcase a product
+            </ButtonLink>
           </Reveal>
         </div>
       </Container>

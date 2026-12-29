@@ -5,24 +5,24 @@ const ico = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLine
 
 const STRUGGLES = [
   {
-    text: "Staring at your phone, not sure what to post today.",
+    text: "Not knowing what to post today.",
     icon: <path {...ico} d="M8 3h8a2 2 0 012 2v14a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2zM10 9h.01M14 9h.01M10 14c1.2-.8 2.8-.8 4 0" />,
   },
   {
-    text: "Knowing your product is good, but not how to explain why.",
+    text: "Struggling to explain what makes your products different.",
     icon: <path {...ico} d="M12 3a6 6 0 00-3.5 10.9V17h7v-3.1A6 6 0 0012 3zM9.5 21h5" />,
   },
   {
-    text: "A beautiful flyer, and customers still asking what it is.",
+    text: "Spending too much time trying to write one caption.",
+    icon: <path {...ico} d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" />,
+  },
+  {
+    text: "Good products, but customers don't see their value.",
     icon: <path {...ico} d="M5 4h14v16H5zM8 8h8M8 12h5M14 17h.01" />,
   },
   {
-    text: "Posting every day one week, then nothing for a month.",
+    text: "Running the business and trying to stay visible online at the same time.",
     icon: <path {...ico} d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2" />,
-  },
-  {
-    text: "Plenty of ideas that never become good content.",
-    icon: <path {...ico} d="M4 18c3-6 5 2 8-4s5-2 8-8M4 6h4M16 18h4" />,
   },
 ];
 
@@ -57,7 +57,8 @@ export function Problem() {
               <span className="text-primary-500">You&apos;re short of interesting ways to talk about them.</span>
             </h2>
             <p className="mt-5 max-w-[460px] text-[17px] leading-relaxed text-body">
-              Every business owner knows the feeling. The products are good. The posts don&apos;t say enough.
+              Every business owner knows the feeling. The products are good. There is just never enough time, or the
+              right words, to show it.
             </p>
           </Reveal>
 
@@ -71,7 +72,7 @@ export function Problem() {
             </Reveal>
             {STRUGGLES.map((s, i) => (
               <Reveal key={s.text} delay={(i % 2) * 80} className={i === STRUGGLES.length - 1 ? "sm:col-span-2" : ""}>
-                <div className="flex h-full items-start gap-4 rounded-3xl bg-card p-5 ring-1 ring-line transition-shadow hover:shadow-[0_20px_40px_-28px_rgba(24,59,102,0.45)]">
+                <div className="lift flex h-full items-start gap-4 rounded-3xl bg-card p-5 ring-1 ring-line">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary-600">
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                       {s.icon}

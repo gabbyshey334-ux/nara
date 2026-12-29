@@ -24,7 +24,7 @@ export async function Pricing() {
               </p>
             </div>
             <ButtonLink href="/signup" className="shrink-0">
-              Create with Nara
+              Get Started
             </ButtonLink>
           </div>
         </Reveal>
