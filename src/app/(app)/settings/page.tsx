@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { SignOutButton } from "@/components/app/SignOutButton";
 import { NotificationSettings } from "@/components/settings/NotificationSettings";
 
-export const metadata: Metadata = { title: "Account settings · Nara" };
+export const metadata: Metadata = { title: "Settings · Nara" };
 
 const NEXT = ["Your personal and business details", "Connect and disconnect social accounts (Pro)", "Download or delete your data"];
 
 export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-[760px]">
-      <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">Account settings</h1>
+      <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">Settings</h1>
       <p className="mt-3 max-w-[560px] text-base leading-relaxed text-body">Notifications, your account details and connected social accounts.</p>
 
       <div className="mt-8 flex flex-col gap-6">

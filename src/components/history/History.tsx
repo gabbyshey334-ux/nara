@@ -39,7 +39,7 @@ export function History() {
 
   return (
     <div className="mx-auto max-w-[1000px]">
-      <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">History</h1>
+      <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">Content History</h1>
       <p className="mt-3 text-base leading-relaxed text-body">Every story you&apos;ve made. They stay here even after your pack ends.</p>
 
       <div className="mt-6">

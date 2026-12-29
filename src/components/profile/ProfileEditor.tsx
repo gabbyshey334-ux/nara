@@ -31,14 +31,31 @@ export function ProfileEditor() {
     }
   }
 
+  // Counted from the saved profile itself, so the number always matches the rows below.
+  const saved = QUESTIONS.filter((q) => {
+    const v = profile[q.field] as unknown;
+    return Array.isArray(v) ? v.length > 0 : typeof v === "string" ? v.trim().length > 0 : v != null;
+  }).length;
+
   return (
     <div className="mx-auto max-w-[760px]">
-      <span className="rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-[13px] text-body">Brand memory</span>
-      <h1 className="mt-5 text-[30px] leading-tight font-medium tracking-[-1px] sm:text-[40px]">Business profile</h1>
+      <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">Brand Memory</h1>
       <p className="mt-3 max-w-[560px] text-base leading-relaxed text-body">
-        Nara uses the latest version of this every time it writes. Keep it up to date when your products or
-        customers change.
+        Everything Nara knows about {profile.businessName}. It uses the latest version every time it writes, so keep
+        it up to date when your products or customers change.
       </p>
+
+      <div className="mt-6 rounded-2xl border border-line bg-surface p-5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[15px] font-medium text-navy">
+            {saved} of {QUESTIONS.length} saved
+          </p>
+          <p className="text-[13px] text-muted">{saved === QUESTIONS.length ? "Complete" : "Tap any empty item below to add it"}</p>
+        </div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-label="Brand Memory saved" aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={saved}>
+          <div className="h-full rounded-full bg-primary-500 transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${(saved / QUESTIONS.length) * 100}%` }} />
+        </div>
+      </div>
 
       <div className="sticky top-14 z-10 mt-6 lg:top-0" aria-live="polite">
         {status.kind === "saving" && (

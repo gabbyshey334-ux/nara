@@ -83,7 +83,7 @@ function nextActions(
     actions.push({ title: "Create your first story", body: "Pick a product and a goal. Nara does the rest.", href: "/create", cta: "Start" });
   }
   if (!hasObjections) {
-    actions.push({ title: "Tell Nara why customers hesitate", body: "Stories get better when Nara can answer doubts.", href: "/profile", cta: "Add" });
+    actions.push({ title: "Tell Nara why customers hesitate", body: "Stories get better when Nara can answer doubts.", href: "/brand-memory", cta: "Add" });
   }
   return actions.slice(0, 3);
 }
@@ -196,7 +196,7 @@ export function Dashboard() {
         >
           {canCreate ? (
             <>
-              <span aria-hidden="true" className="text-xl leading-none">+</span> Create a story
+              <span aria-hidden="true" className="text-xl leading-none">+</span> Create Content
             </>
           ) : e.status === "active" ? (
             "Get more stories"
@@ -224,10 +224,16 @@ export function Dashboard() {
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <ActivityChart activity={activity} />
-        <ApprovalQueue items={content} businessName={profile.businessName} now={now} onOpen={open} />
-      </div>
+      {content.length === 0 ? (
+        <div className="mt-4">
+          <GettingStarted businessName={profile.businessName} hasPlan={e.status === "active"} canCreate={canCreate} />
+        </div>
+      ) : (
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <ActivityChart activity={activity} />
+          <ApprovalQueue items={content} businessName={profile.businessName} now={now} onOpen={open} />
+        </div>
+      )}
 
       {content.length > 0 && (
         <div className="mt-4">
@@ -287,6 +293,45 @@ export function Dashboard() {
         )}
       </div>
     </div>
+  );
+}
+
+/** First-visit overview: what is done, and the one thing to do next. Shown until the first story exists. */
+function GettingStarted({ businessName, hasPlan, canCreate }: { businessName: string; hasPlan: boolean; canCreate: boolean }) {
+  const steps = [
+    { title: "Brand Memory saved", body: `Nara knows ${businessName}. You can update it any time.`, done: true, href: "/brand-memory", cta: "Review" },
+    { title: hasPlan ? "Your plan is active" : "Start your free trial or choose a plan", body: hasPlan ? "You are ready to create." : "You need a trial or a plan before Nara can write for you.", done: hasPlan, href: "/billing", cta: hasPlan ? "My Plan" : "See plans" },
+    { title: "Create your first story", body: "Pick a product and what the post should do. It takes under a minute.", done: false, href: canCreate ? "/create" : null, cta: "Create Content" },
+  ];
+  const next = steps.findIndex((s) => !s.done);
+  return (
+    <section aria-labelledby="start-title" className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
+      <h2 id="start-title" className="text-[20px] font-medium tracking-[-0.3px] text-navy">Get your first story out</h2>
+      <p className="mt-1 text-[15px] text-body">Three steps. Your activity and posts to approve will show here once you have created something.</p>
+      <ol className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
+        {steps.map((s, i) => (
+          <li key={s.title} className={`flex flex-col rounded-2xl bg-card p-5 ring-1 ${i === next ? "ring-primary-400" : "ring-line"}`}>
+            <span className={`grid size-8 place-items-center rounded-full text-[13px] font-semibold ${s.done ? "bg-success-50 text-success" : i === next ? "bg-primary-500 text-white" : "bg-surface-2 text-muted"}`}>
+              {s.done ? "✓" : i + 1}
+            </span>
+            <p className="mt-3 text-[16px] font-medium text-navy">{s.title}</p>
+            <p className="mt-1 text-[14px] leading-relaxed text-body">{s.body}</p>
+            <div className="mt-auto pt-4">
+              {s.href ? (
+                <Link
+                  href={s.href}
+                  className={`inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium transition-colors ${i === next ? "bg-primary-500 text-white hover:bg-primary-600" : "text-primary-600 ring-1 ring-line hover:bg-surface"}`}
+                >
+                  {s.cta}
+                </Link>
+              ) : (
+                <p className="text-[13px] text-muted">Available once your plan is active.</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 

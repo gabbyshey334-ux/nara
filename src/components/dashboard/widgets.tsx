@@ -756,7 +756,7 @@ export function BrandMemoryCard({ profile, editable = true, wide = false }: { pr
   ];
   return (
     <Card>
-      <CardTitle action={editable && <Link href="/profile" className={linkCls}>Edit</Link>}>Brand memory</CardTitle>
+      <CardTitle action={editable && <Link href="/brand-memory" className={linkCls}>Edit</Link>}>Brand memory</CardTitle>
       <div className="mt-4 flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-xl bg-[#f7e3c2] text-[14px] font-semibold text-[#3b2412]">{initials(profile.businessName)}</span>
         <span className="min-w-0">

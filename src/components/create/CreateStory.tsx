@@ -151,7 +151,7 @@ export function CreateStory() {
               ))}
             </div>
           ) : (
-            <Link href="/profile" className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium text-primary-600 ring-1 ring-line hover:bg-surface">
+            <Link href="/brand-memory" className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium text-primary-600 ring-1 ring-line hover:bg-surface">
               Add products or services
             </Link>
           )}

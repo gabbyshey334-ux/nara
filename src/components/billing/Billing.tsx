@@ -86,7 +86,7 @@ export function Billing() {
 
   return (
     <div className="mx-auto max-w-[820px]">
-      <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">Packs &amp; billing</h1>
+      <h1 className="text-[30px] leading-tight font-bold tracking-[-1px] text-navy sm:text-[40px]">My Plan</h1>
       <p className="mt-3 max-w-[560px] text-base leading-relaxed text-body">One-time packs, not subscriptions. Nothing renews automatically.</p>
 
       {/* Current pack */}

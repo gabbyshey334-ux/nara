@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import { ProfileEditor } from "@/components/profile/ProfileEditor";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Business profile · Nara",
-};
-
+/** The business profile is now the Brand Memory screen. Old links still land in the right place. */
 export default function ProfilePage() {
-  return <ProfileEditor />;
+  redirect("/brand-memory");
 }

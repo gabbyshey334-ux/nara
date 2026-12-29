@@ -5,7 +5,7 @@
  * They render after mount because dates are shown in the visitor's own time zone.
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { NAV } from "@/components/app/AppShell";
+import { NAV, SoonTag } from "@/components/app/AppShell";
 import { NaraLogo } from "@/components/ui";
 import type { ContentItem } from "@/lib/api/content";
 import { SAMPLE_ACTIVITY, SAMPLE_CONNECTIONS, SAMPLE_CONTENT, SAMPLE_ENTITLEMENT, SAMPLE_NOW, SAMPLE_PROFILE } from "@/lib/api/sample";
@@ -72,7 +72,7 @@ export function DashboardPreview({ frameClassName = "overflow-hidden rounded-2xl
             <NaraLogo />
           </span>
           <span className="mt-7 flex h-11 items-center justify-center gap-2 rounded-xl bg-primary-500 text-[15px] font-medium text-white">
-            <span aria-hidden="true" className="text-lg leading-none">+</span> Create story
+            <span aria-hidden="true" className="text-lg leading-none">+</span> Create Content
           </span>
           <nav className="mt-6 flex flex-col gap-1">
             {NAV.filter((n) => n.href !== "/create").map((n, i) => (
@@ -80,7 +80,8 @@ export function DashboardPreview({ frameClassName = "overflow-hidden rounded-2xl
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className={i === 0 ? "text-primary-500" : ""}>
                   {n.svg}
                 </svg>
-                {n.long}
+                {n.label}
+                {n.soon && <SoonTag />}
               </span>
             ))}
           </nav>
