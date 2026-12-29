@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSession } from "@/components/app/AppShell";
 import { StatusBadge } from "@/components/app/StatusBadge";
 import { PostPreview } from "@/components/dashboard/PostPreview";
-import { PLATFORM_ORDER, PLATFORMS, SocialIcon, platformFromLabel, type PlatformId } from "@/components/icons/social";
+import { PLATFORMS, SUPPORTED_PLATFORMS, SocialIcon, platformFromLabel, type PlatformId } from "@/components/icons/social";
 import { ApiError } from "@/lib/api/client";
 import { approveContent, createStory, deleteStory, editStory, listContent, type ContentItem } from "@/lib/api/content";
 import { getEntitlement, type Entitlement } from "@/lib/api/entitlement";
@@ -38,11 +38,11 @@ export function CreateStory() {
   const params = useSearchParams();
   const draftId = params.get("draft");
 
-  const myPlatforms = profile.platforms.map(platformFromLabel).filter((p): p is PlatformId => p !== null);
-  const platformChoices = myPlatforms.length ? [...myPlatforms, ...PLATFORM_ORDER.filter((p) => !myPlatforms.includes(p))] : PLATFORM_ORDER;
+  const myPlatforms = profile.platforms.map(platformFromLabel).filter((p): p is PlatformId => p !== null && SUPPORTED_PLATFORMS.includes(p));
+  const platformChoices = myPlatforms.length ? [...myPlatforms, ...SUPPORTED_PLATFORMS.filter((p) => !myPlatforms.includes(p))] : SUPPORTED_PLATFORMS;
 
   const startProduct = profile.offerings.find((o) => o.name === params.get("product"))?.id ?? profile.offerings[0]?.id ?? "";
-  const startPlatform = (PLATFORM_ORDER as string[]).includes(params.get("platform") ?? "") ? (params.get("platform") as PlatformId) : platformChoices[0];
+  const startPlatform = (SUPPORTED_PLATFORMS as string[]).includes(params.get("platform") ?? "") ? (params.get("platform") as PlatformId) : platformChoices[0];
 
   const [offeringId, setOfferingId] = useState(startProduct);
   const [goal, setGoal] = useState(GOALS.includes(params.get("goal") ?? "") ? params.get("goal")! : GOALS[0]);

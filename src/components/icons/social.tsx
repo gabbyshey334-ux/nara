@@ -13,6 +13,9 @@ export const PLATFORMS: Record<PlatformId, { name: string; color: string; short:
 
 export const PLATFORM_ORDER: PlatformId[] = ["instagram", "facebook", "tiktok", "linkedin", "x", "whatsapp"];
 
+/** The platforms Nara offers for now (founder, 29 Dec 2026). The others stay defined so older saved content still displays. */
+export const SUPPORTED_PLATFORMS: PlatformId[] = ["instagram", "whatsapp", "facebook"];
+
 /** Maps the labels used in onboarding ("WhatsApp Status") to a platform id. */
 export function platformFromLabel(label: string): PlatformId | null {
   const l = label.toLowerCase();

@@ -28,13 +28,13 @@ export function ContentRescue() {
       <Container>
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <Reveal>
-            <Eyebrow>Content rescue</Eyebrow>
+            <Eyebrow>Content rescue · coming soon</Eyebrow>
             <h2 id="rescue-title" className="mt-4 text-[32px] leading-[1.12] font-bold tracking-[-1px] text-balance text-navy sm:text-[46px]">
               Already have something written? Let&apos;s make it better.
             </h2>
             <p className="mt-5 max-w-[480px] text-[17px] leading-relaxed text-body">
-              Paste a caption, a broadcast message or a product description. Choose what it needs and Nara rewrites it with
-              your brand memory, so it still sounds like you. Edit, copy or save the result.
+              Soon you will be able to paste a caption, a broadcast message or a product description, choose what it
+              needs, and have Nara rewrite it with your brand memory so it still sounds like you.
             </p>
             <ul className="mt-7 flex flex-wrap gap-2" aria-label="Rescue options">
               {ACTIONS.map((a) => (
@@ -43,8 +43,8 @@ export function ContentRescue() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/signup" className="mt-8">
-              Rescue a caption
+            <ButtonLink href="/signup" variant="light" className="mt-8">
+              Get Started
             </ButtonLink>
           </Reveal>
 
